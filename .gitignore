@@ -7,3 +7,5 @@ __pycache__/
 Checked/.build/
 Checked/*-build/
 Checked/new-*.json
+Checked/.launcher/
+Checked/new-*.partial

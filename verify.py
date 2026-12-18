@@ -24,7 +24,7 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
+    assert {"launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
             "Checked/Margin/single_builds.py", "Checked/Margin/check_single_builds.py",
             "Checked/results/margin/standalone.json"} <= seen
     print(f"Verified {len(seen)} file hashes.", flush=True)
@@ -99,13 +99,29 @@ def main():
     assert current["n"] == 10
     for arm in ("direct", "cold"):
         assert (ROOT / "generated" / f"focus-{arm}.lean").read_text() == current["code"]["Combined"][arm]
-    print("Current release (v0.4.0)", flush=True)
+    print("Previous release (v0.4.0)", flush=True)
     subprocess.run([sys.executable, "-B", "Start/verify.py", "results/start/study.json",
                     "../start.csv"], cwd=CHECKED, check=True)
     study = json.loads((CHECKED / "results/start/study.json").read_text())
     assert study["n"] == 10
     for arm in ("direct", "cold"):
         assert (ROOT / "generated" / f"start-{arm}.lean").read_text() == study["code"]["Combined"][arm]
+    print("Current release (v0.5.0)", flush=True)
+    subprocess.run([sys.executable, "-B", "Launcher/audit_release.py", "results/launch/trial.json",
+                    "../launcher.csv"], cwd=CHECKED, check=True)
+    trial = json.loads((CHECKED / "results/launch/trial.json").read_text())
+    assert trial["n"] == 10
+    for arm in ("direct", "optimized"):
+        assert (ROOT / "generated" / f"launcher-{arm}.lean").read_text() == trial["code"]["Combined"][arm]
+    crash = json.loads((CHECKED / "results/launch/crash.json").read_text())
+    for task in ("Tree", "SHA-256", "Combined"):
+        assert crash["Original"][task][0] == -11
+        assert crash["ElabFull"][task][0] == 0
+        if task == "Tree":
+            assert crash["Grind"][task][0] == 0
+        else:
+            assert crash["Grind"][task][0] == 1 and "Tactic.rwa" in crash["Grind"][task][2]
+    print("Historical crash comparison matches the recorded failure sequence.")
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

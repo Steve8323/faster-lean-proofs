@@ -1,79 +1,104 @@
 # Faster Proofs in Lean 4
 
-**The combined clean build measured 4.44× faster than direct Lean, including setup.** 2 of 7 standalone medians cleared 3×. All seven theorem statements and axiom dependencies matched full-source Lean 4.36.0. Both methods use the new startup code. There is no timing gate.
+**The repaired launcher completed every build. 1 of 7 tasks beat 3× individually on the first clean project build.** The combined build took 2.248 s versus 11.318 s with direct Lean (5.03×). Both methods used the same installed launcher. The ratio of medians over ten pairs was 4.41×.
 
-Compared with v0.3 on the same worker, v0.4 took less time on 7 of 7 standalone tasks by median. Lean took 150.08 ms to build the combined import header by default and 130.14 ms with the new library path list. That diagnostic excludes source generation and proofs.
+Compiling and linking the launcher took 4.672 s. Charging that cost in full to the first optimized build gives 1.43× versus stock Lean for the combined project, with 0 of 7 standalone builds above 3×. All theorems retained their original statements and axiom dependencies. There is no timing gate.
 
-[Article](https://stevehou.com/work/faster-lean-proofs) · [All timings](start.csv) · [Runner](Checked/Start/benchmark.py) · [Compiler](Checked/Start/prepare.pl) · [Goals](Checked/DirectSeven.lean) · [Generated proof](generated/start-cold.lean) · [Records](Checked/results/start/study.json)
+[Article](https://stevehou.com/work/faster-lean-proofs) · [All measurements](launcher.csv) · [Launcher](Checked/Launcher/Driver.lean) · [Compiler](Checked/Launcher/prepare.pl) · [Runner](Checked/Launcher/measure.py) · [Goals](Checked/DirectSeven.lean) · [Generated proofs](generated/launcher-optimized.lean) · [Raw records](Checked/results/launch/trial.json)
 
-## Clean builds
+## First clean project builds
 
-Each row reports median elapsed milliseconds over ten builds per method. Speedup divides the direct median by the optimized median. Wins count pairs where the optimized version finished first by elapsed time. The last column divides the median optimized time for v0.3 by the corresponding time for v0.4. A ratio below one means the new method took longer.
+Each method starts from the same source inputs with an empty output directory. Direct means `by decide +kernel`. Optimized means the rule selected from the source structure, including all helper proofs. Both use the same new executable and import resolution. All times in the tables are milliseconds. Speedup is direct divided by optimized, using unrounded times. The first build is included in the medians.
 
-| Task | Direct | Optimized | Speedup | Wins | v0.3 optimized | v0.3 / v0.4 |
+| Task | Direct first | Optimized first | First | Direct median | Optimized median | Median ratio | Pairs above 3× |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CRC-32 | 5,027.98 | 644.53 | 7.801× | 5,218.80 | 628.50 | 8.304× | 10/10 |
+| SHA-256 | 3,542.40 | 1,334.53 | 2.654× | 3,581.58 | 1,349.52 | 2.654× | 0/10 |
+| Binary tree | 654.29 | 271.16 | 2.413× | 595.29 | 263.49 | 2.259× | 0/10 |
+| 64-bit adder | 922.04 | 369.87 | 2.493× | 855.51 | 344.05 | 2.487× | 1/10 |
+| Mersenne | 145.09 | 167.54 | 0.866× | 154.68 | 160.50 | 0.964× | 0/10 |
+| GCD | 146.90 | 126.14 | 1.165× | 141.51 | 131.30 | 1.078× | 0/10 |
+| Override | 95.27 | 92.84 | 1.026× | 100.24 | 91.84 | 1.091× | 0/10 |
+| Combined | 11,317.96 | 2,247.97 | 5.035× | 9,844.59 | 2,233.03 | 4.409× | 10/10 |
+
+CRC-32 cleared 3× every time, the adder once and the other five never. SHA-256 had reached 3.13× by ratio of medians in v0.4 on another worker. The new run did not reproduce that result. It used a separate worker, a different executable and a small change to simplification. The stock controls here isolate the launcher on identical source.
+
+The combined row is one compilation, with one startup. The standalone builds each pay for startup. The tree measurement includes checking the general proof. Mersenne emits byte-identical Lean source in both methods. GCD uses the same proof procedure with more explicit numeral types. Both are useful controls for variation. The override proof uses reflexivity and only needs the prelude. The direct proof also needs the tactic parser.
+
+## Cost on a machine with only Lean installed
+
+The stock columns use the standard Lean 4.36.0 executable for both proof methods. The last two columns charge the **entire** observed 4.672 s launcher build to each first project separately, as if it alone needed the tool. Each total is the sum of the one measured tool build and that task's first optimized build. It is a cost calculation, not eight separately timed installations. The final ratio compares stock direct to that total. Standard toolchain installation, input staging, path discovery, creation of empty project directories, binary hashing and the independent audits are outside the project timer.
+
+| Task | Stock direct | Stock optimized | Stock ratio | Tool + optimized | Including tool |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CRC-32 | 5,693.59 | 593.16 | 9.599× | 5,316.75 | 1.071× |
+| SHA-256 | 4,052.47 | 1,532.09 | 2.645× | 6,006.75 | 0.675× |
+| Binary tree | 549.95 | 265.37 | 2.072× | 4,943.38 | 0.111× |
+| 64-bit adder | 817.85 | 349.02 | 2.343× | 5,042.09 | 0.162× |
+| Mersenne | 158.39 | 152.92 | 1.036× | 4,839.76 | 0.033× |
+| GCD | 133.11 | 143.89 | 0.925× | 4,798.36 | 0.028× |
+| Override | 100.23 | 85.68 | 1.170× | 4,765.06 | 0.021× |
+| Combined | 9,867.22 | 2,330.93 | 4.233× | 6,920.18 | 1.426× |
+
+## What the launcher changes
+
+In the table below the launcher ratio divides the median optimized time under stock Lean by the median optimized time under the custom launcher. This isolates the launcher from the proof rewrite. A ratio below one means the custom launcher took longer.
+
+| Task | Stock direct median | Stock optimized median | Stock ratio | Launcher ratio | Definitions only | First 3× budget |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| CRC-32 | 4,023.82 | 437.04 | 9.207× | 10/10 | 473.79 | 1.084× |
-| SHA-256 | 2,985.99 | 954.82 | 3.127× | 10/10 | 1,084.44 | 1.136× |
-| Binary tree | 407.46 | 203.30 | 2.004× | 10/10 | 245.33 | 1.207× |
-| 64-bit adder | 586.84 | 256.90 | 2.284× | 10/10 | 360.78 | 1.404× |
-| Mersenne | 121.52 | 122.48 | 0.992× | 6/10 | 152.19 | 1.243× |
-| GCD | 111.64 | 105.40 | 1.059× | 9/10 | 127.25 | 1.207× |
-| Override | 82.93 | 73.73 | 1.125× | 10/10 | 98.64 | 1.338× |
-| Combined | 7,022.13 | 1,582.95 | 4.436× | 10/10 | 1,660.83 | 1.049× |
+| CRC-32 | 5,172.63 | 599.61 | 8.627× | 0.954× | 205.57 | 1,675.99 |
+| SHA-256 | 3,550.41 | 1,369.52 | 2.592× | 1.015× | 310.62 | 1,180.80 |
+| Binary tree | 601.56 | 267.95 | 2.245× | 1.017× | 143.50 | 218.10 |
+| 64-bit adder | 854.48 | 348.56 | 2.451× | 1.013× | 151.07 | 307.35 |
+| Mersenne | 159.03 | 153.08 | 1.039× | 0.954× | 99.55 | 48.36 |
+| GCD | 140.23 | 130.55 | 1.074× | 0.994× | 99.18 | 48.97 |
+| Override | 104.98 | 91.22 | 1.151× | 0.993× | 68.27 | 31.76 |
+| Combined | 9,826.67 | 2,258.28 | 4.351× | 1.011× | 494.41 | 3,772.65 |
 
-On the first pair CRC-32 measured 10.05×, SHA-256 measured 2.76× and the combined build measured 4.72×. CRC-32 cleared 3× in all ten pairs. SHA-256 cleared it in six, so its 3× result is sensitive to variation. The combined build passed 3× in 10 of 10 pairs. The lowest ratio was 4.028×. It pays for startup and imports once. The Mersenne task produces identical Lean source in all three methods, so the direct comparison there measures timing noise. The two GCD proofs use the same procedure with different numeral annotations. The override keeps its executable replacement. A reflexivity proof needs only the prelude while direct Lean uses the tactic parser. Both methods rejected the wrong override.
+An empty module took 53.49 ms using the custom launcher and 61.41 ms using stock Lean, by median. The definitions-only diagnostic prewrites the source and import paths and removes every helper and goal. It measures startup, optimized imports, the common definitions and writing a compiled module. The budget is one third of the first direct time under the custom launcher. These are diagnostic comparisons on one worker. Neither diagnostic is a universal lower bound.
 
-## Lean startup
+## Reproducing and fixing the crashes
 
-For a normal public import, Lean's default resolver opens files for server and private declarations in case they will be needed later. The [compiler](Checked/Start/prepare.pl) supplies Lean's standard `--setup` option with paths to the public data and compiler files, leaving `import all` to the normal resolver. A [list of module names](Checked/Start/modules.txt) comes from Lean's own distribution. It contains no elaborated environment, project data, generated proof, result or timings. [Regenerate it](Checked/Start/index.py) from the distribution sources. The runner checks it before starting. Both methods construct the paths from the current imports in every timed build.
+The [earlier launcher](Checked/Launcher/Retired.lean) used minimal initialization. Linking a native function does not run the initializers of its Lean module. Automatic `SizeOf` lemmas on new types can call the `grind` normalizer. The old launcher loaded the attribute handler alone. In the [diagnosis](Checked/results/launch/crash.json), the tree, SHA-256 and combined builds terminated with signal 11. Adding the normalizer import removed all three crashes. SHA-256 and the combined build then reported a missing `rwa` tactic. The repaired driver initializes those modules and their related native entry points, reads the public library paths and calls Lean's ordinary frontend with trust level zero. This does not establish compatibility with arbitrary tactics, extensions or Lean versions.
 
-The following diagnostic times stock Lean 4.36.0 compiling just each optimized header through module output, ten times per column. The first column uses v0.3 imports. Default and mapped use identical v0.4 imports. The map is already written for this diagnostic. Creating it is included in the main table above. A negative saving means the mapped version took longer.
+The [static check](Checked/Launcher/pilots/check_imports.py) follows explicit Lean imports and pairs literal external symbol names with their Lean implementations. On the 4.36.0 sources it reports two missing imports for the retired driver, the normalizer and the interactive debugger client. The new driver has no misses under this check. The test does not cover arbitrary dynamic registration or C++ symbols.
 
-| Task | Previous (ms) | Default (ms) | Mapped (ms) | Saved (ms) |
-| --- | ---: | ---: | ---: | ---: |
-| CRC-32 | 155.36 | 145.07 | 131.60 | +13.48 |
-| SHA-256 | 144.57 | 140.99 | 128.30 | +12.68 |
-| Binary tree | 70.39 | 67.41 | 69.37 | -1.96 |
-| 64-bit adder | 126.68 | 100.17 | 91.33 | +8.84 |
-| Mersenne | 60.02 | 59.89 | 60.68 | -0.78 |
-| GCD | 68.85 | 65.34 | 67.17 | -1.83 |
-| Override | 55.79 | 54.02 | 56.15 | -2.13 |
-| Combined | 144.34 | 150.08 | 130.14 | +19.94 |
+The [original diagnostic script](Checked/Launcher/diagnose.py) is archived for inspection. It deliberately exercises the old crashing executable and writes temporary drivers in its current directory. It is excluded from the normal verification and build commands. The new suite also checks an independent inductive type, a structure and a proof using `rwa`.
 
-A bare module without imports or proofs took 52.83 ms at the median on this worker. For comparison, the whole optimized build would need to fit within 27.64 ms for the override, 37.21 ms for GCD and 40.51 ms for Mersenne to reach 3×. This diagnostic depends on the machine, toolchain and launch method.
+The [launcher pilot](Checked/results/launch/initial.json) tested both the repaired driver and a reduced driver. I kept the driver that can generate the standard size lemmas. The [proof pilot](Checked/results/launch/probes.json) compared alternate proof terms on another worker. More explicit adder terms were slower, direct reflexivity failed for GCD and Mersenne, and merging all three byte-loop passes was slower. Skipping a redundant simplifier pass on dependent arguments reduced the SHA-256 median from 1,299 to 1,202 ms over three runs of the generated Lean file. This pilot excluded source generation. The [pilot scripts](Checked/Launcher/pilots) are archived separately and the new compiler applies that last rule to lowered byte loops. Both launchers receive identical generated source for each proof method. Both methods receive the same source slicing and public import resolution. No speed measurement enters the compiler. The frontend handles trusted self-contained files in a restricted dialect with flat declarations and closed goals with literal inputs. It cannot establish equivalence for arbitrary programs. New workloads need independent validation against the original definitions.
 
-## What changed
+## How the test ran
 
-A Perl program now performs dependency slicing and proof generation. The tree law moves intermediate lemmas inside one proof. The adder proof connects the original function to a carry lemma at its declared width. The byte-loop rule combines array and counter simplifications and proves a reusable conversion for word rotations. I discarded an experimental launcher that failed to compile all the tasks. The release uses the official Lean executable.
+One x86-64 Linux worker ran the four methods serially with one CPU, 6 GiB of memory, one Lean thread and one import worker. Each task has ten groups of four builds. For each task, each launcher ran first in five groups. The two proof methods within each launcher ran first five times each. Task order rotates. The first result is the first observation for that task and method, with no warm-up discarded. The OS file cache was shared. The installer read the linked binary to hash it before its first use. A clean project does not imply a cold OS page cache or a freshly booted worker.
 
-One exploratory configuration removed `Init.Simproc` from unsigned-word inputs. This changed the direct proofs' axiom lists on CRC-32 and SHA-256. I stopped that comparison and restored the original imports for these inputs on both sides. The released runs retain identical axiom lists. The bit-vector-only import set omits that module.
+The timer includes launching the Perl source pass, reading the inputs, emitting the proof and setup file, launching Lean, importing modules, elaborating and kernel checking, and writing the module and IR before exit. Builds share no project artifacts, saved proof environments or resident prover. The [CSV](launcher.csv) includes 320 project builds, 80 definitions-only builds, 20 empty modules and the tool compilation. The worker reported the processor as unknown.
 
-## Method and limitations
+Stock `leanchecker` replayed the first build of each task under each of the four conditions. I compared the compiled theorem types and axiom lists with the original Lean statements. The optimized combined proof also compiled against the full original definitions. Controls include renamed operations, changed inputs, independent arithmetic and false claims. Stock replay checks new declarations using installed imports. Both launchers reject the false override and the independent false equality. CRC-32, SHA-256 and the adder retain `propext`, `Classical.choice` and `Quot.sound`. The other four use no axioms.
 
-A single Linux x86-64 worker with one CPU and 6 GiB of memory ran Lean with one thread and one import worker. Each timed build starts with four original input files, the requested goals, an installed toolchain and an empty output directory. Measurement begins before launching the source pass and ends when Lean exits with the proof source, .olean files and IR on disk. The time includes reading, slicing, generating the paths and helper proofs, Lean startup, imports, elaboration and kernel checking. It excludes software installation, staging inputs, creating the empty directory and independent audits. No resident prover, project artifacts or import snapshots are reused. The OS file cache was left alone.
+## Reproduce
 
-The standalone order rotates. Within each task direct and optimized each go first five times relative to each other. The runner also executes the archived v0.3 optimized compiler before five pairs and after five pairs. Combined builds follow. The CSV contains all 240 project builds, 240 header measurements and 10 empty-module runs. The header tests run after the project builds. No measurements from the completed experiment were discarded.
-
-The first module for each task and method went through `leanchecker`, compiled statement comparison and axiom checks. The combined proof also ran against the unpruned original definitions. Additional controls change the workloads, rename operations, check new inputs and reject both false override proofs. The same three standard axioms appear in CRC-32, SHA-256 and the adder. The other four use none.
-
-This is a source transformer for trusted, self-contained Lean files. It handles a restricted dialect with flat declarations, explicit dependencies and closed queries with literal operands. It selects rules by syntax. It cannot guarantee name resolution or source equivalence on arbitrary Lean programs. Always check new applications against the original source. This is a benchmark of verification cost. It does not measure automated proof search.
-
-## Reproduce this version
-
-Use Python 3.10 or later and standard Perl 5.36 on Linux (the offline checks also run on macOS with Perl 5.34). From the repository root, `python3 -B verify.py` checks hashes and regenerates the proof sources, path lists and tables offline. The verifier checks recorded audits. To perform new Lean checks, install the official Linux Lean 4.36.0 release with `leanchecker` and run the following commands with fresh output paths.
+With Python 3.10 or later and Perl installed, run `python3 -B verify.py` at the root. This verifies hashes, regenerates source and setup data and checks the saved records offline. To exercise twelve negative checks against copies of the released data, run `python3 -B Checked/Launcher/pilots/test_records.py`. To perform fresh Lean checks, use the official Linux x86-64 Lean 4.36.0 distribution with its static libraries, `leanc` and `leanchecker`. The release worker used Perl v5.36.0 and Python 3.12.10. Use fresh output paths.
 
 ```sh
 cd Checked
 export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
-sh Start/build.sh fresh-direct direct
-sh Start/build.sh fresh-optimized cold
-python3 -B Margin/audit.py fresh-direct fresh-optimized
-cmp fresh-direct/audit.json fresh-optimized/audit.json
-python3 -B Start/benchmark.py --pairs 10 new-start.json
-python3 -B Start/verify.py new-start.json
+export PATH="$(lean --print-prefix)/bin:$PATH"
+python3 -B Launcher/pilots/check_imports.py "$(lean --print-prefix)"
+python3 -B Launcher/install.py .launcher
+sh Launcher/build.sh direct-build direct .launcher
+sh Launcher/build.sh optimized-build cold .launcher
+python3 -B Margin/audit.py direct-build optimized-build
+cmp direct-build/audit.json optimized-build/audit.json
 ```
 
-[Previous v0.3.0 documentation and measurements](https://github.com/Steve8323/faster-lean-proofs/tree/v0.3.0) · [v0.2.0](https://github.com/Steve8323/faster-lean-proofs/tree/v0.2.0)
+For just the proof rewrites under the stock launcher, skip the installation and pass `"$(lean --print-prefix)"` in place of `.launcher` in both build commands. The measurement script creates its own temporary installation of the launcher so it can time the link.
+
+```sh
+python3 -B Launcher/measure.py new-launcher.json --pairs 10
+python3 -B Launcher/audit_release.py new-launcher.json
+```
+
+[Previous v0.4.0 measurements](https://github.com/Steve8323/faster-lean-proofs/tree/v0.4.0) · [v0.3.0](https://github.com/Steve8323/faster-lean-proofs/tree/v0.3.0) · [v0.2.0](https://github.com/Steve8323/faster-lean-proofs/tree/v0.2.0)
 
 ## License
 

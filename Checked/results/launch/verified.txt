@@ -1,0 +1,25 @@
+Verified generated source, setup files, build order, module outputs and recorded stock replays.
+Original types and axioms, changed inputs, datatype, arithmetic and rejection controls passed.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) model name	: unknown
+Launcher compile and link 4672.217 ms
+Task       First direct/opt ms   First    Median   Over 3x   Stock first  With tool*  Defs ms
+CRC-32      5027.981   644.535   7.801x    8.304x   10/10      9.599x       1.071x    205.567
+SHA-256     3542.396  1334.531   2.654x    2.654x    0/10      2.645x       0.675x    310.625
+Tree         654.291   271.158   2.413x    2.259x    0/10      2.072x       0.111x    143.504
+Adder        922.044   369.870   2.493x    2.487x    1/10      2.343x       0.162x    151.067
+Mersenne     145.088   167.540   0.866x    0.964x    0/10      1.036x       0.033x     99.546
+GCD          146.898   126.139   1.165x    1.078x    0/10      0.925x       0.028x     99.185
+Override      95.267    92.844   1.026x    1.091x    0/10      1.170x       0.021x     68.269
+Combined   11317.957  2247.965   5.035x    4.409x   10/10      4.233x       1.426x    494.407
+* Stock direct / (custom launcher compilation and link + first optimized project build)
+Stock optimized / custom optimized, using medians with identical source
+CRC-32     0.9540x
+SHA-256    1.0148x
+Tree       1.0169x
+Adder      1.0131x
+Mersenne   0.9538x
+GCD        0.9943x
+Override   0.9933x
+Combined   1.0113x
+Empty module stock 61.40621 ms
+Empty module custom 53.4929755 ms
