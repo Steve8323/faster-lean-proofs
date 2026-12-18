@@ -1,0 +1,279 @@
+task,pair,order,method,wall_ns
+CRC-32,1,1,optimized,731407082
+CRC-32,1,2,direct,5150197044
+SHA-256,1,1,direct,3777961487
+SHA-256,1,2,optimized,1449676226
+Tree,1,1,optimized,384319838
+Tree,1,2,direct,684484093
+Adder,1,1,direct,731436537
+Adder,1,2,optimized,474624077
+Mersenne,1,1,optimized,214598071
+Mersenne,1,2,direct,207187909
+GCD,1,1,direct,184941917
+GCD,1,2,optimized,178919609
+Override,1,1,optimized,137739792
+Override,1,2,direct,152223266
+SHA-256,2,1,optimized,1540091029
+SHA-256,2,2,direct,3740370390
+Tree,2,1,direct,609425098
+Tree,2,2,optimized,345185932
+Adder,2,1,optimized,464041060
+Adder,2,2,direct,770348763
+Mersenne,2,1,direct,184775911
+Mersenne,2,2,optimized,183650829
+GCD,2,1,optimized,171362745
+GCD,2,2,direct,186999518
+Override,2,1,direct,154920052
+Override,2,2,optimized,141547315
+CRC-32,2,1,direct,5107599721
+CRC-32,2,2,optimized,664140654
+Tree,3,1,optimized,369343636
+Tree,3,2,direct,587960813
+Adder,3,1,direct,815178913
+Adder,3,2,optimized,482173016
+Mersenne,3,1,optimized,185813791
+Mersenne,3,2,direct,187262842
+GCD,3,1,direct,175325151
+GCD,3,2,optimized,157320815
+Override,3,1,optimized,124721918
+Override,3,2,direct,132050990
+CRC-32,3,1,optimized,656426675
+CRC-32,3,2,direct,4922857202
+SHA-256,3,1,direct,3227704504
+SHA-256,3,2,optimized,1386729603
+Adder,4,1,optimized,473091520
+Adder,4,2,direct,784082721
+Mersenne,4,1,direct,193453433
+Mersenne,4,2,optimized,189631824
+GCD,4,1,optimized,155205532
+GCD,4,2,direct,165379643
+Override,4,1,direct,129545206
+Override,4,2,optimized,124358797
+CRC-32,4,1,direct,4560376263
+CRC-32,4,2,optimized,682163128
+SHA-256,4,1,optimized,1488238737
+SHA-256,4,2,direct,3473392243
+Tree,4,1,direct,583726740
+Tree,4,2,optimized,356279667
+Mersenne,5,1,optimized,194512854
+Mersenne,5,2,direct,209722417
+GCD,5,1,direct,198260389
+GCD,5,2,optimized,182232740
+Override,5,1,optimized,153071209
+Override,5,2,direct,174678835
+CRC-32,5,1,optimized,748323066
+CRC-32,5,2,direct,5023183174
+SHA-256,5,1,direct,3262748269
+SHA-256,5,2,optimized,1394630543
+Tree,5,1,optimized,315949697
+Tree,5,2,direct,599706932
+Adder,5,1,direct,863349314
+Adder,5,2,optimized,502359689
+GCD,6,1,optimized,187815608
+GCD,6,2,direct,190868007
+Override,6,1,direct,143345770
+Override,6,2,optimized,131452518
+CRC-32,6,1,direct,4717479348
+CRC-32,6,2,optimized,622618684
+SHA-256,6,1,optimized,1399067545
+SHA-256,6,2,direct,3676254178
+Tree,6,1,direct,703125705
+Tree,6,2,optimized,338270669
+Adder,6,1,optimized,511553341
+Adder,6,2,direct,1038619153
+Mersenne,6,1,direct,189815007
+Mersenne,6,2,optimized,194257769
+Override,7,1,optimized,124332686
+Override,7,2,direct,134036421
+CRC-32,7,1,optimized,627790550
+CRC-32,7,2,direct,4900813548
+SHA-256,7,1,direct,3569041830
+SHA-256,7,2,optimized,1613428558
+Tree,7,1,optimized,370763706
+Tree,7,2,direct,665389774
+Adder,7,1,direct,897918139
+Adder,7,2,optimized,567197537
+Mersenne,7,1,optimized,223906109
+Mersenne,7,2,direct,234368622
+GCD,7,1,direct,207058100
+GCD,7,2,optimized,181019059
+CRC-32,8,1,direct,5313722286
+CRC-32,8,2,optimized,683787867
+SHA-256,8,1,optimized,1314586010
+SHA-256,8,2,direct,3292063372
+Tree,8,1,direct,629404198
+Tree,8,2,optimized,370805070
+Adder,8,1,optimized,536512112
+Adder,8,2,direct,801803538
+Mersenne,8,1,direct,187926081
+Mersenne,8,2,optimized,200314500
+GCD,8,1,optimized,165895577
+GCD,8,2,direct,175291804
+Override,8,1,direct,146557111
+Override,8,2,optimized,127214404
+SHA-256,9,1,direct,3434703705
+SHA-256,9,2,optimized,1615005657
+Tree,9,1,optimized,389713797
+Tree,9,2,direct,669875951
+Adder,9,1,direct,906255581
+Adder,9,2,optimized,559506809
+Mersenne,9,1,optimized,233106682
+Mersenne,9,2,direct,216024202
+GCD,9,1,direct,232515076
+GCD,9,2,optimized,219438410
+Override,9,1,optimized,157568795
+Override,9,2,direct,164837902
+CRC-32,9,1,optimized,904079981
+CRC-32,9,2,direct,5455749422
+Tree,10,1,direct,623299087
+Tree,10,2,optimized,379598547
+Adder,10,1,optimized,535728218
+Adder,10,2,direct,852726898
+Mersenne,10,1,direct,217857161
+Mersenne,10,2,optimized,219454237
+GCD,10,1,optimized,210277262
+GCD,10,2,direct,207186833
+Override,10,1,direct,161045062
+Override,10,2,optimized,144826953
+CRC-32,10,1,direct,5441544131
+CRC-32,10,2,optimized,728756292
+SHA-256,10,1,optimized,1497034692
+SHA-256,10,2,direct,3368191164
+Combined,1,1,optimized,2438155293
+Combined,1,2,direct,9469279196
+Combined,2,1,direct,9285530723
+Combined,2,2,optimized,2499471254
+Combined,3,1,optimized,2472914226
+Combined,3,2,direct,9466716912
+Combined,4,1,direct,9457347514
+Combined,4,2,optimized,2647570255
+Combined,5,1,optimized,2654491430
+Combined,5,2,direct,10403944104
+Combined,6,1,direct,9682824340
+Combined,6,2,optimized,2618832470
+Combined,7,1,optimized,2536088245
+Combined,7,2,direct,10669567778
+Combined,8,1,direct,10005056380
+Combined,8,2,optimized,2709244450
+Combined,9,1,optimized,2570850422
+Combined,9,2,direct,10181853924
+Combined,10,1,direct,10568178005
+Combined,10,2,optimized,2798669575
+Import control,1,1,direct,143558825
+Import control,1,2,optimized,134105017
+Import control,1,3,matched,144057492
+Import control,2,1,direct,168377344
+Import control,2,2,matched,148136546
+Import control,2,3,optimized,145067897
+Import control,3,1,optimized,144622739
+Import control,3,2,direct,148396262
+Import control,3,3,matched,155574021
+Import control,4,1,optimized,137897430
+Import control,4,2,matched,144826857
+Import control,4,3,direct,160242729
+Import control,5,1,matched,164284143
+Import control,5,2,direct,160503411
+Import control,5,3,optimized,158372927
+Import control,6,1,matched,166917933
+Import control,6,2,optimized,132189502
+Import control,6,3,direct,134995841
+Import control,7,1,direct,152073241
+Import control,7,2,optimized,164904647
+Import control,7,3,matched,179110916
+Import control,8,1,direct,159714400
+Import control,8,2,matched,159562347
+Import control,8,3,optimized,129759651
+Import control,9,1,optimized,133371532
+Import control,9,2,direct,148067522
+Import control,9,3,matched,162553997
+Import control,10,1,optimized,155178390
+Import control,10,2,matched,172579308
+Import control,10,3,direct,143723206
+Import control,11,1,matched,148695865
+Import control,11,2,direct,149855259
+Import control,11,3,optimized,149250905
+Import control,12,1,matched,166241422
+Import control,12,2,optimized,166972992
+Import control,12,3,direct,183380005
+Import control,13,1,direct,145586828
+Import control,13,2,optimized,136430314
+Import control,13,3,matched,163969378
+Import control,14,1,direct,169453419
+Import control,14,2,matched,172503388
+Import control,14,3,optimized,150262891
+Import control,15,1,optimized,139669025
+Import control,15,2,direct,148968126
+Import control,15,3,matched,148118887
+Import control,16,1,optimized,147615235
+Import control,16,2,matched,168006271
+Import control,16,3,direct,175515056
+Import control,17,1,matched,161201172
+Import control,17,2,direct,154630818
+Import control,17,3,optimized,136410404
+Import control,18,1,matched,156333803
+Import control,18,2,optimized,168531960
+Import control,18,3,direct,179398634
+Import control,19,1,direct,165501283
+Import control,19,2,optimized,143136804
+Import control,19,3,matched,155759535
+Import control,20,1,direct,145377109
+Import control,20,2,matched,154431091
+Import control,20,3,optimized,142887360
+Import control,21,1,optimized,126550455
+Import control,21,2,direct,161555275
+Import control,21,3,matched,142693958
+Import control,22,1,optimized,121936534
+Import control,22,2,matched,142109292
+Import control,22,3,direct,131351539
+Import control,23,1,matched,133270241
+Import control,23,2,direct,158627979
+Import control,23,3,optimized,184367856
+Import control,24,1,matched,148673276
+Import control,24,2,optimized,127730454
+Import control,24,3,direct,151475379
+Import control,25,1,direct,144465077
+Import control,25,2,optimized,149386661
+Import control,25,3,matched,165378005
+Import control,26,1,direct,167582102
+Import control,26,2,matched,158407153
+Import control,26,3,optimized,131837987
+Import control,27,1,optimized,138496081
+Import control,27,2,direct,149050272
+Import control,27,3,matched,165314127
+Import control,28,1,optimized,159383427
+Import control,28,2,matched,163596905
+Import control,28,3,direct,156157853
+Import control,29,1,matched,145330616
+Import control,29,2,direct,166669501
+Import control,29,3,optimized,128460240
+Import control,30,1,matched,167208366
+Import control,30,2,optimized,165235806
+Import control,30,3,direct,163091171
+Import control,31,1,direct,150717536
+Import control,31,2,optimized,134562470
+Import control,31,3,matched,164261490
+Import control,32,1,direct,155372237
+Import control,32,2,matched,170611151
+Import control,32,3,optimized,159109515
+Import control,33,1,optimized,153714856
+Import control,33,2,direct,140404358
+Import control,33,3,matched,156612195
+Import control,34,1,optimized,144723254
+Import control,34,2,matched,167849973
+Import control,34,3,direct,175169277
+Import control,35,1,matched,185284588
+Import control,35,2,direct,169218474
+Import control,35,3,optimized,167438173
+Import control,36,1,matched,176507308
+Import control,36,2,optimized,146975204
+Import control,36,3,direct,164195166
+Empty module (polling timer),1,1,lean,117136346
+Empty module (polling timer),2,1,lean,66115181
+Empty module (polling timer),3,1,lean,65990490
+Empty module (polling timer),4,1,lean,66210193
+Empty module (polling timer),5,1,lean,66068967
+Empty module (polling timer),6,1,lean,75578932
+Empty module (polling timer),7,1,lean,66050381
+Empty module (polling timer),8,1,lean,116657562
+Empty module (polling timer),9,1,lean,116610444
+Empty module (polling timer),10,1,lean,66006666

@@ -1,0 +1,15 @@
+Verified original-source replay, renamed inputs, new scalar examples and rejection of both false goals.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) Linux-4.19.0-gvisor-x86_64-with-glibc2.36
+Verified order, timings, generated sources, compiled types, axiom dependencies and first-pair replay logs.
+Clean builds. Median milliseconds, ratio of medians, wins, lowest paired ratio.
+CRC-32            5065.391   682.975  7.4167x  10  6.0346x
+SHA-256           3454.048  1468.957  2.3514x  10  2.1267x
+Tree               626.352   370.054  1.6926x  10  1.5919x
+Adder              833.953   506.957  1.6450x  10  1.4945x
+Mersenne           200.321   197.414  1.0147x   5  0.9267x
+GCD                188.934   179.969  1.0498x   9  0.9853x
+Override           149.390   134.596  1.1099x  10  1.0417x
+Combined          9843.940  2594.841  3.7937x  10  3.5721x
+Import control     155.765   144.673  1.0767x  28  0.8604x
+Equal imports      155.765   161.878  0.9622x  15  0.8088x
+Original empty-module diagnostic (polling timer, excluded), median ms 66.162687
