@@ -24,7 +24,9 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"builds.csv", "verify.py", "Checked/Margin/bundle.py"} <= seen
+    assert {"builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
+            "Checked/Margin/single_builds.py", "Checked/Margin/check_single_builds.py",
+            "Checked/results/margin/standalone.json"} <= seen
     print(f"Verified {len(seen)} file hashes.", flush=True)
 
 
@@ -60,6 +62,22 @@ def check_tables():
     print(f"All 40 CSV rows match. {sum(x >= 3 for x in ratios)}/{len(ratios)} pairs reached 3x.")
 
 
+def check_standalone():
+    subprocess.run([sys.executable, "-B", "Margin/check_single_builds.py"], cwd=CHECKED, check=True)
+    data = json.loads((RUNS / "standalone.json").read_text())
+    labels = dict(zip(GOALS, ["CRC-32", "SHA-256", "Binary tree", "64-bit adder",
+                              "Mersenne", "GCD", "Override"], strict=True))
+    with (ROOT / "standalone.csv").open(newline="") as f:
+        rows = list(csv.reader(f))
+    expected = [["task", "pair", "build_order", "method", "wall_ms", "command_ms"]]
+    for i, r in enumerate(data["rows"]):
+        method = {"cold": "optimized", "direct": "direct"}[r["arm"]]
+        expected.append([labels[r["task"]], str(r["index"] + 1), str(i % 2 + 1),
+                         method, str(r["ms"]), str(r["times"][0])])
+    assert len(rows) == 141 and rows == expected, "standalone.csv differs from the paired records"
+    print("All 140 standalone CSV rows match.")
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
@@ -69,6 +87,7 @@ def main():
     for script in ("compare", "test_source", "test_checks"):
         subprocess.run([sys.executable, "-B", f"Margin/{script}.py"], cwd=CHECKED, check=True)
     check_tables()
+    check_standalone()
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

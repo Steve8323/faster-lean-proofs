@@ -1,0 +1,141 @@
+task,pair,build_order,method,wall_ms,command_ms
+CRC-32,1,1,optimized,624.052142,270
+CRC-32,1,2,direct,4240.735097,3979
+SHA-256,1,1,direct,3100.780618,2762
+SHA-256,1,2,optimized,1254.183609,238
+Binary tree,1,1,optimized,385.191262,1
+Binary tree,1,2,direct,597.400737,343
+64-bit adder,1,1,direct,796.902577,540
+64-bit adder,1,2,optimized,432.439728,56
+Mersenne,1,1,optimized,306.543539,25
+Mersenne,1,2,direct,290.481919,25
+GCD,1,1,direct,271.018705,28
+GCD,1,2,optimized,232.172815,4
+Override,1,1,optimized,228.233023,1
+Override,1,2,direct,223.278854,2
+SHA-256,2,1,optimized,1216.669544,230
+SHA-256,2,2,direct,3507.261708,3152
+Binary tree,2,1,direct,708.861029,414
+Binary tree,2,2,optimized,414.902453,0
+64-bit adder,2,1,optimized,450.317032,56
+64-bit adder,2,2,direct,889.753055,624
+Mersenne,2,1,direct,297.066212,25
+Mersenne,2,2,optimized,277.122702,26
+GCD,2,1,optimized,251.992523,4
+GCD,2,2,direct,242.993803,15
+Override,2,1,direct,225.790755,1
+Override,2,2,optimized,234.769355,1
+CRC-32,2,1,direct,5010.078985,4727
+CRC-32,2,2,optimized,623.197508,276
+Binary tree,3,1,optimized,403.384288,1
+Binary tree,3,2,direct,599.494053,345
+64-bit adder,3,1,direct,858.873884,579
+64-bit adder,3,2,optimized,441.926557,54
+Mersenne,3,1,optimized,270.977133,24
+Mersenne,3,2,direct,281.806032,24
+GCD,3,1,direct,262.26236,21
+GCD,3,2,optimized,262.2919,5
+Override,3,1,optimized,243.609481,1
+Override,3,2,direct,223.327121,1
+CRC-32,3,1,optimized,599.090292,231
+CRC-32,3,2,direct,4901.521258,4619
+SHA-256,3,1,direct,3678.045344,3289
+SHA-256,3,2,optimized,1260.638753,250
+64-bit adder,4,1,optimized,427.825747,59
+64-bit adder,4,2,direct,739.117944,490
+Mersenne,4,1,direct,269.492109,23
+Mersenne,4,2,optimized,262.093711,30
+GCD,4,1,optimized,247.025006,5
+GCD,4,2,direct,245.135385,15
+Override,4,1,direct,212.895876,2
+Override,4,2,optimized,237.290935,2
+CRC-32,4,1,direct,4249.701366,3973
+CRC-32,4,2,optimized,572.596563,223
+SHA-256,4,1,optimized,1218.425235,242
+SHA-256,4,2,direct,3250.525136,2918
+Binary tree,4,1,direct,608.825393,343
+Binary tree,4,2,optimized,386.762115,1
+Mersenne,5,1,optimized,282.588049,24
+Mersenne,5,2,direct,267.118039,31
+GCD,5,1,direct,246.602003,14
+GCD,5,2,optimized,243.770455,4
+Override,5,1,optimized,219.580906,1
+Override,5,2,direct,234.307606,1
+CRC-32,5,1,optimized,570.464035,227
+CRC-32,5,2,direct,4228.733708,3970
+SHA-256,5,1,direct,3022.240975,2681
+SHA-256,5,2,optimized,1290.810028,263
+Binary tree,5,1,optimized,402.169449,1
+Binary tree,5,2,direct,582.160793,331
+64-bit adder,5,1,direct,741.280953,492
+64-bit adder,5,2,optimized,451.197585,59
+GCD,6,1,optimized,231.756366,4
+GCD,6,2,direct,261.254925,14
+Override,6,1,direct,220.348396,1
+Override,6,2,optimized,209.805615,1
+CRC-32,6,1,direct,4219.126217,3967
+CRC-32,6,2,optimized,572.583713,220
+SHA-256,6,1,optimized,1279.764481,246
+SHA-256,6,2,direct,3064.309552,2719
+Binary tree,6,1,direct,619.376345,354
+Binary tree,6,2,optimized,378.728658,0
+64-bit adder,6,1,optimized,451.612787,62
+64-bit adder,6,2,direct,810.664762,569
+Mersenne,6,1,direct,289.014379,24
+Mersenne,6,2,optimized,272.635459,25
+Override,7,1,optimized,212.317324,1
+Override,7,2,direct,224.757423,2
+CRC-32,7,1,optimized,581.991673,242
+CRC-32,7,2,direct,4406.754548,4125
+SHA-256,7,1,direct,3149.061907,2810
+SHA-256,7,2,optimized,1225.28208,241
+Binary tree,7,1,optimized,378.165099,1
+Binary tree,7,2,direct,570.734587,320
+64-bit adder,7,1,direct,792.578201,551
+64-bit adder,7,2,optimized,442.10686,59
+Mersenne,7,1,optimized,258.971553,24
+Mersenne,7,2,direct,257.935972,23
+GCD,7,1,direct,264.238223,22
+GCD,7,2,optimized,226.240593,4
+CRC-32,8,1,direct,4264.96588,3993
+CRC-32,8,2,optimized,562.54783,213
+SHA-256,8,1,optimized,1297.073473,282
+SHA-256,8,2,direct,3077.716831,2739
+Binary tree,8,1,direct,591.613453,330
+Binary tree,8,2,optimized,427.885928,1
+64-bit adder,8,1,optimized,458.526477,60
+64-bit adder,8,2,direct,816.794306,565
+Mersenne,8,1,direct,262.136763,24
+Mersenne,8,2,optimized,268.956091,28
+GCD,8,1,optimized,231.429561,5
+GCD,8,2,direct,262.96806,15
+Override,8,1,direct,216.984752,1
+Override,8,2,optimized,208.078072,1
+SHA-256,9,1,direct,3088.19533,2749
+SHA-256,9,2,optimized,1222.333444,242
+Binary tree,9,1,optimized,399.568688,0
+Binary tree,9,2,direct,609.305108,350
+64-bit adder,9,1,direct,740.891093,498
+64-bit adder,9,2,optimized,436.862002,53
+Mersenne,9,1,optimized,269.791946,30
+Mersenne,9,2,direct,296.126481,30
+GCD,9,1,direct,243.43431,15
+GCD,9,2,optimized,254.874229,4
+Override,9,1,optimized,228.193471,1
+Override,9,2,direct,218.366113,1
+CRC-32,9,1,optimized,544.934255,199
+CRC-32,9,2,direct,4190.53904,3950
+Binary tree,10,1,direct,569.290543,307
+Binary tree,10,2,optimized,379.990789,1
+64-bit adder,10,1,optimized,426.857675,55
+64-bit adder,10,2,direct,796.94836,536
+Mersenne,10,1,direct,265.468775,26
+Mersenne,10,2,optimized,262.771654,26
+GCD,10,1,optimized,235.596265,5
+GCD,10,2,direct,241.586514,15
+Override,10,1,direct,213.325942,2
+Override,10,2,optimized,234.689601,1
+CRC-32,10,1,direct,4228.181993,3965
+CRC-32,10,2,optimized,559.6177,209
+SHA-256,10,1,optimized,1277.377712,292
+SHA-256,10,2,direct,3029.453993,2695

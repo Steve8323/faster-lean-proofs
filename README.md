@@ -12,7 +12,7 @@ Run this from the repository root with Python 3.10 or later. No additional packa
 python3 -B verify.py
 ```
 
-This checks the release hashes, regenerates the proof source, compares both sets of saved theorem types and axiom lists, and verifies the replay logs. It reconstructs all 40 CSV rows from the recorded runs and tests that the verifier rejects 32 damaged copies. These checks establish internal consistency of the saved records. To run Lean yourself, follow the next section.
+This checks the release hashes, regenerates the proof source, compares both sets of saved theorem types and axiom lists, and verifies the replay logs. It reconstructs all 40 combined builds and all 140 standalone builds from the recorded runs and tests that the verifier rejects 32 damaged copies. These checks establish internal consistency of the saved records. To run Lean yourself, follow the next section.
 
 ## Build and check the proofs
 
@@ -32,7 +32,7 @@ python3 -B Margin/test_transfer.py
 
 Each directory contains the exact source in `Proof.lean` and a compiled module. The audit asks Lean to report each theorem type and its axioms and uses `leanchecker` to replay the module. The comparison should print nothing and exit successfully. The [override control](Checked/override_test.py) gives a function a deliberately incorrect executable implementation. Both methods must prove its logical answer and reject the executable answer. [Recorded output](Checked/override.log) comes from a separate Apple silicon correctness test. The final script checks a separate array and formatting example and rejects an incorrect character.
 
-## Results
+## Combined builds
 
 Each row summarizes ten pairs on a single CPU Linux worker with 6 GiB of memory. The speedup divides the median direct time by the median optimized time. Order alternates, beginning with the optimized build. No pairs were dropped.
 
@@ -42,6 +42,35 @@ Each row summarizes ten pairs on a single CPU Linux worker with 6 GiB of memory.
 | [Lean from container image](Checked/results/margin/suite.json) | 9.669 s | 2.605 s | 3.71× | 9/10 |
 
 The first pair on the image measured 2.9982×. The two workers differ in more than how Lean was installed. The measurement includes source generation, Lean startup, imports, definitions, helper proofs, kernel checking and file output. It excludes staging, directory creation, installation of Lean itself and independent audits. The OS file cache was left alone. Charging the measured 16.780 s Lean installation to each first build on the first worker would reduce that pair to 1.35×.
+
+## Standalone builds
+
+Each of these [140 builds](standalone.csv) compiled just one measured theorem in a fresh directory. The [runner](Checked/Margin/single_builds.py) selected one original query and passed the same four input files and imports to both methods. The source pass selected dependencies and generated any helper proofs inside the timer. No project output was reused. Timing began at Python process launch and ended when Lean exited with the compiled module on disk. Installing Lean, staging inputs, creating directories and independent audits are outside the timer.
+
+A separate Linux worker used one CPU, 6 GiB of memory, one Lean thread and a local installation of Lean 4.36.0. Task order rotated, and each method ran first in five of the ten pairs for each task. All pairs count. Times below are medians in milliseconds. The ratio divides direct by optimized, and wins count pairs where the optimized build finished sooner.
+
+| Task | Direct (ms) | Optimized (ms) | Speedup | Wins |
+| --- | ---: | ---: | ---: | ---: |
+| CRC-32 | 4,245.22 | 572.59 | 7.414× | 10/10 |
+| SHA-256 | 3,094.49 | 1,257.41 | 2.461× | 10/10 |
+| 64-bit adder | 796.93 | 442.02 | 1.803× | 10/10 |
+| Binary tree | 598.45 | 393.17 | 1.522× | 10/10 |
+| GCD | 253.93 | 239.68 | 1.059× | 6/10 |
+| Mersenne | 275.65 | 270.38 | 1.019× | 6/10 |
+| Override | 221.81 | 228.21 | 0.972× | 4/10 |
+
+The tree build checks a proof for any insertion count, then applies it to 300 insertions. The 1 ms command reported in the combined build measured only the application. Every standalone build pays its own startup and proof costs, so adding the rows together would describe a different workload from the combined build.
+
+The [records](Checked/results/margin/standalone.json) include each generated module, source hashes, process logs, timings, output sizes and audit results. For each task and method, the first compiled module was independently replayed with `leanchecker`. The [offline checks](Checked/Margin/check_single_builds.py) compare the compiled theorem types and axiom lists with the full-source control. Every build ran Lean's kernel.
+
+Repeat from `Checked` on Linux using the pinned toolchain and an unused filename.
+
+```sh
+python3 -B Margin/single_builds.py --pairs 10 new-standalone.json
+python3 -B Margin/check_single_builds.py new-standalone.json
+```
+
+## Final commands inside the combined build
 
 | Goal | Direct command | Optimized command | Axioms in both |
 | --- | ---: | ---: | --- |

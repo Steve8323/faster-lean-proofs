@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+model name	: unknown
+Linux-4.19.0-gvisor-x86_64-with-glibc2.36
+Verified source, order, times and first-build type, axiom and replay records.
+Wall medians in ms. Ratios divide direct by optimized. Wins count faster optimized builds.
+Task             Direct  Optimized     Ratio     Wins
+CRC-32          4245.22     572.59   7.4141x    10/10
+SHA-256         3094.49    1257.41   2.4610x    10/10
+Tree             598.45     393.17   1.5221x    10/10
+Adder            796.93     442.02   1.8029x    10/10
+Mersenne         275.65     270.38   1.0195x     6/10
+GCD              253.93     239.68   1.0594x     6/10
+Override         221.81     228.21   0.9720x     4/10
+Sum medians     9486.47    3403.46   2.7873x    56/70
