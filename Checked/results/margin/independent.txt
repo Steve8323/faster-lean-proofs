@@ -1,0 +1,4 @@
+direct 'labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+direct rejected incorrect character
+cold 'labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+cold rejected incorrect character

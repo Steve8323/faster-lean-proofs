@@ -1,0 +1,73 @@
+theorem $law (n seed : Nat) (initial : $tree) :
+    ($builder n seed initial []).2.all ($lookup ($builder n seed initial []).1) = true := by
+  have same (x : Nat) : (x == x) = true := by
+    induction x with
+    | zero => rfl
+    | succ x ih => exact ih
+  have add (t : $tree) (x y : Nat) :
+      x = y ∨ $lookup t x = true → $lookup ($insert t y) x = true := by
+    induction t with
+    | $leaf =>
+      intro h
+      cases h with
+      | inl e => subst x; rw [$insert, $lookup, ite_eq_left (same y)]
+      | inr e => cases e
+    | $node k l r ihl ihr =>
+      intro h
+      rw [$insert]
+      rw [$lookup] at h
+      split
+      · rename_i hy
+        rw [$lookup]
+        split
+        · rfl
+        · rename_i ne
+          rw [ite_eq_right ne] at h
+          split
+          · rename_i lt
+            rw [ite_eq_left lt] at h
+            exact ihl h
+          · rename_i ge
+            rw [ite_eq_right ge] at h
+            exact h.resolve_left (fun e => ge (e.symm ▸ hy))
+      split
+      · rename_i hy
+        rw [$lookup]
+        split
+        · rfl
+        · rename_i ne
+          rw [ite_eq_right ne] at h
+          split
+          · rename_i lt
+            rw [ite_eq_left lt] at h
+            exact h.resolve_left (fun e => Nat.lt_asymm hy (e ▸ lt))
+          · rename_i ge
+            rw [ite_eq_right ge] at h
+            exact ihr h
+      · have hy : y = k := Nat.le_antisymm (Nat.le_of_not_gt (by assumption)) (Nat.le_of_not_gt (by assumption))
+        rw [$lookup]
+        cases h with
+        | inl he => rw [he.trans hy, ite_eq_left (same k)]
+        | inr h => exact h
+  have consMem {x y : Nat} {ys : List Nat} (h : x ∈ y :: ys) : x = y ∨ x ∈ ys := by
+    cases h with
+    | head => exact Or.inl rfl
+    | tail _ hy => exact Or.inr hy
+  have preserve (fuel s : Nat) (t : $tree) (xs : List Nat)
+      (h : ∀ x ∈ xs, $lookup t x = true) :
+      ∀ x ∈ ($builder fuel s t xs).2, $lookup ($builder fuel s t xs).1 x = true := by
+    induction fuel generalizing s t xs with
+    | zero => rw [$builder.eq_1]; exact h
+    | succ fuel ih =>
+      rw [$builder.eq_2]
+      apply ih
+      intro x hx
+      exact add _ _ _ ((consMem hx).imp_right (h x))
+  have all (xs : List Nat) (f : Nat → Bool) (h : ∀ x ∈ xs, f x = true) : xs.all f = true := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih =>
+      rw [List.all_cons, h x (.head _), ih (fun y hy => h y (.tail _ hy))]
+      rfl
+  exact all _ _ (preserve n seed initial [] (by intro x h; cases h))
+

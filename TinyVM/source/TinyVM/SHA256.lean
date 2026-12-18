@@ -1,0 +1,113 @@
+/-!
+# Pure Lean 4 Cryptographic SHA-256 (NIST FIPS 180-4) (`TinyVM/SHA256.lean`)
+
+Zero FFI, zero external libraries, zero Mathlib.
+Provides collision-resistant 256-bit cryptographic digests for content-addressed `.lvm`
+proof certificates embedded inside `.olean` proof terms (`TinyVM.Decide.ofTinyVMTrue`).
+-/
+
+namespace TinyVM.SHA256
+
+private def K : Array UInt32 := #[
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+]
+
+private def rotr32 (x : UInt32) (n : UInt32) : UInt32 :=
+  (x >>> n) ||| (x <<< (32 - n))
+
+/-- 256-bit SHA-256 digest represented as 4 big-endian 64-bit words. -/
+structure Digest where
+  w0 : UInt64
+  w1 : UInt64
+  w2 : UInt64
+  w3 : UInt64
+  deriving Repr, DecidableEq, BEq, Inhabited
+
+private def hexWord64 (x : UInt64) : String :=
+  let hex : Array Char := #['0','1','2','3','4','5','6','7','8','9','a','b','c','d','e','f']
+  Id.run do
+    let mut out := ""
+    for i in [:16] do
+      let nib := ((x >>> ((15 - i) * 4).toUInt64) &&& 0xf).toNat
+      out := out.push hex[nib]!
+    return out
+
+def Digest.toHex (d : Digest) : String :=
+  hexWord64 d.w0 ++ hexWord64 d.w1 ++ hexWord64 d.w2 ++ hexWord64 d.w3
+
+/-- Compute exact NIST FIPS 180-4 SHA-256 over raw bytes. -/
+def hashBytes (data : ByteArray) : Digest := Id.run do
+  let bitLen : UInt64 := data.size.toUInt64 * 8
+  -- Pad: append 0x80, then 0x00 bytes until length ≡ 56 (mod 64), then 64-bit big-endian bitLen
+  let rem := (data.size + 1) % 64
+  let padZeros := if rem <= 56 then 56 - rem else 120 - rem
+  let totalLen := data.size + 1 + padZeros + 8
+  let mut msg := ByteArray.emptyWithCapacity totalLen
+  msg := msg ++ data
+  msg := msg.push 0x80
+  for _ in [:padZeros] do
+    msg := msg.push 0x00
+  for i in [:8] do
+    let shift := ((7 - i) * 8).toUInt64
+    msg := msg.push ((bitLen >>> shift) &&& 0xff).toUInt8
+
+  let mut h0 : UInt32 := 0x6a09e667
+  let mut h1 : UInt32 := 0xbb67ae85
+  let mut h2 : UInt32 := 0x3c6ef372
+  let mut h3 : UInt32 := 0xa54ff53a
+  let mut h4 : UInt32 := 0x510e527f
+  let mut h5 : UInt32 := 0x9b05688c
+  let mut h6 : UInt32 := 0x1f83d9ab
+  let mut h7 : UInt32 := 0x5be0cd19
+
+  let numBlocks := totalLen / 64
+  let mut w : Array UInt32 := Array.replicate 64 0
+  for blk in [:numBlocks] do
+    let base := blk * 64
+    for i in [:16] do
+      let b0 := msg.get! (base + i * 4) |>.toUInt32
+      let b1 := msg.get! (base + i * 4 + 1) |>.toUInt32
+      let b2 := msg.get! (base + i * 4 + 2) |>.toUInt32
+      let b3 := msg.get! (base + i * 4 + 3) |>.toUInt32
+      w := w.set! i ((b0 <<< 24) ||| (b1 <<< 16) ||| (b2 <<< 8) ||| b3)
+    for i in [16:64] do
+      let w15 := w[i - 15]!
+      let w2  := w[i - 2]!
+      let s0 := (rotr32 w15 7) ^^^ (rotr32 w15 18) ^^^ (w15 >>> 3)
+      let s1 := (rotr32 w2 17) ^^^ (rotr32 w2 19) ^^^ (w2 >>> 10)
+      w := w.set! i (w[i - 16]! + s0 + w[i - 7]! + s1)
+    let mut a := h0; let mut b := h1; let mut c := h2; let mut d := h3
+    let mut e := h4; let mut f := h5; let mut g := h6; let mut hh := h7
+    for i in [:64] do
+      let s1 := (rotr32 e 6) ^^^ (rotr32 e 11) ^^^ (rotr32 e 25)
+      let ch := (e &&& f) ^^^ ((~~~e) &&& g)
+      let temp1 := hh + s1 + ch + K[i]! + w[i]!
+      let s0 := (rotr32 a 2) ^^^ (rotr32 a 13) ^^^ (rotr32 a 22)
+      let maj := (a &&& b) ^^^ (a &&& c) ^^^ (b &&& c)
+      let temp2 := s0 + maj
+      hh := g; g := f; f := e; e := d + temp1
+      d := c; c := b; b := a; a := temp1 + temp2
+    h0 := h0 + a; h1 := h1 + b; h2 := h2 + c; h3 := h3 + d
+    h4 := h4 + e; h5 := h5 + f; h6 := h6 + g; h7 := h7 + hh
+
+  let pack (hi lo : UInt32) : UInt64 := (hi.toUInt64 <<< 32) ||| lo.toUInt64
+  return { w0 := pack h0 h1, w1 := pack h2 h3, w2 := pack h4 h5, w3 := pack h6 h7 }
+
+def hashString (s : String) : Digest :=
+  hashBytes s.toUTF8
+
+/-- NIST FIPS 180-4 self-verification check (`SHA-256("")` and `SHA-256("abc")`). -/
+def checkNistVectors : Bool :=
+  (hashString "abc").toHex ==
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" &&
+  (hashString "").toHex ==
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+end TinyVM.SHA256

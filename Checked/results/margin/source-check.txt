@@ -1,0 +1,2 @@
+Source checks passed on all three builds, renamed operators, isolated comparison, unsupported inputs and unused definitions.
+Verified name-independent proof selection for renamed source, without compiling Lean.

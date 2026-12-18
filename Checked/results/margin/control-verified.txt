@@ -1,0 +1,6 @@
+cold: 151.342 ms median, 150.533 ms mean
+direct: 158.323 ms median, 159.534 ms mean
+same: 157.307 ms median, 156.456 ms mean
+cold: 1.0461x medians, 1.0598x total, 27/36 wins
+same: 1.0065x medians, 1.0197x total, 22/36 wins
+Verified comparisons, replay logs, type and axiom equality, and rejection of the native answer.

@@ -1,0 +1,4 @@
+suite 19 mutations rejected
+control 6 mutations rejected
+transfer 3 mutations rejected
+examples 4 mutations rejected

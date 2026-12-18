@@ -1,0 +1,30 @@
+Both jobs match local source manifest 455c7c83168338660c0416fbc8ecb21afa6970957068c44981af97bf781bdd10
+Generated code, toolchain version, types, dependencies and replay logs agree.
+Every pair in collection order, optimized first in odd-numbered pairs.
+| Pair | Installed direct, s | Installed optimized, s | Ratio | Image direct, s | Image optimized, s | Ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 8.888 | 2.274 | 3.9092× | 9.775 | 3.260 | 2.9982× |
+| 2 | 8.773 | 2.379 | 3.6871× | 9.655 | 2.522 | 3.8292× |
+| 3 | 9.139 | 2.443 | 3.7406× | 9.660 | 2.533 | 3.8137× |
+| 4 | 9.422 | 2.630 | 3.5825× | 9.464 | 2.588 | 3.6567× |
+| 5 | 9.582 | 2.551 | 3.7564× | 9.679 | 2.642 | 3.6630× |
+| 6 | 9.124 | 2.534 | 3.6010× | 9.605 | 2.521 | 3.8102× |
+| 7 | 8.897 | 2.316 | 3.8417× | 9.777 | 2.655 | 3.6831× |
+| 8 | 8.669 | 2.341 | 3.7029× | 9.601 | 2.622 | 3.6623× |
+| 9 | 8.467 | 2.375 | 3.5648× | 9.697 | 2.497 | 3.8839× |
+| 10 | 8.868 | 2.359 | 3.7587× | 9.791 | 2.727 | 3.5909× |
+Pairs over 3x: 19 of 20
+Median wall times and command times in milliseconds.
+| Component | Installed direct | Installed optimized | Image direct | Image optimized |
+|---|---:|---:|---:|---:|
+| Total | 8892.55 | 2377.19 | 9669.34 | 2604.89 |
+| CRC-32 | 4374.50 | 241.00 | 4703.50 | 260.50 |
+| SHA-256 | 2934.50 | 268.50 | 3219.00 | 270.00 |
+| Tree | 359.00 | 1.00 | 378.00 | 1.00 |
+| Adder | 602.50 | 63.00 | 600.00 | 67.00 |
+| Mersenne | 30.00 | 29.00 | 33.50 | 32.50 |
+| GCD | 19.50 | 5.00 | 19.50 | 6.00 |
+| Override | 1.00 | 1.00 | 2.00 | 1.00 |
+| Other wall time | 585.05 | 1776.28 | 696.06 | 1964.19 |
+If both first builds include a fresh Lean installation of 16.780s, their ratio becomes 1.3471x.
+Each job starts with no project build outputs. Toolchain setup is outside build times.

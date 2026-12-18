@@ -1,0 +1,50 @@
+{
+  "logs": [
+    [
+      [
+        "confirm.py",
+        "10",
+        "standard",
+        "suite.json"
+      ],
+      0,
+      "cold standard 3260 0 [267, 347, 1, 67, 36, 6, 1]\nAUDIT PASS cold\ndirect standard 9775 0 [4824, 3139, 425, 637, 31, 19, 1]\nAUDIT PASS direct\nstock standard 12972 0 [4697, 3093, 409, 594, 31, 20, 2]\nAUDIT PASS stock\nPAIR 0 2.9982\ndirect standard 9655 0 [4808, 3157, 373, 555, 35, 19, 2]\ncold standard 2522 0 [251, 265, 1, 62, 35, 7, 2]\nPAIR 1 3.8292\ncold standard 2533 0 [258, 271, 1, 67, 29, 5, 1]\ndirect standard 9660 0 [4613, 3282, 381, 634, 36, 19, 2]\nPAIR 2 3.8137\ndirect standard 9464 0 [4552, 3090, 401, 685, 29, 19, 2]\ncold standard 2588 0 [244, 265, 1, 66, 30, 6, 1]\nPAIR 3 3.6567\ncold standard 2642 0 [294, 282, 1, 70, 35, 6, 1]\ndirect standard 9679 0 [4626, 3366, 360, 538, 43, 21, 2]\nPAIR 4 3.663\ndirect standard 9605 0 [4630, 3253, 401, 637, 32, 18, 1]\ncold standard 2521 0 [243, 295, 2, 70, 31, 6, 1]\nPAIR 5 3.8102\ncold standard 2655 0 [269, 269, 2, 70, 33, 12, 1]\ndirect standard 9777 0 [4777, 3299, 372, 570, 43, 21, 2]\nPAIR 6 3.6831\ndirect standard 9601 0 [4796, 3100, 354, 548, 39, 20, 2]\ncold standard 2622 0 [263, 268, 1, 66, 32, 5, 2]\nPAIR 7 3.6623\ncold standard 2497 0 [237, 256, 1, 61, 41, 5, 1]\ndirect standard 9697 0 [4832, 3185, 375, 567, 29, 20, 1]\nPAIR 8 3.8839\nstock standard 12911 0 [4559, 3040, 334, 543, 38, 18, 2]\ndirect standard 9791 0 [4563, 3442, 389, 630, 30, 20, 1]\ncold standard 2727 0 [286, 323, 1, 73, 31, 6, 2]\nPAIR 9 3.5909\nFINISHED\n",
+      null
+    ],
+    [
+      [
+        "original.py",
+        "suite.json"
+      ],
+      0,
+      "ORIGINAL DEFINITIONS REPLAYED\n",
+      null
+    ],
+    [
+      [
+        "transfer.py",
+        "suite.json"
+      ],
+      0,
+      "TRANSFER PASS cold\nTRANSFER PASS stock\n",
+      null
+    ],
+    [
+      [
+        "examples.py"
+      ],
+      0,
+      "cold 0 \ndirect 0 \nnegative 1 Proof.lean:250:4: error: Tactic `decide` proved that the proposition\n  (if 19 - 1 < 19 then\n      lane (count (fun s i => store s i ((if i - 1 < 19 then lane s (i - 1) else default) + 1).toNat) 0 0 19) (19 - 1)\n    else default) =\n    18\nis false\n\nreverse_direct 1 Proof.lean:67:38: error: Tactic `decide` failed to reduce\n  @decide (scatter 8 = 8) (instDecidableEqUInt32 (scatter 8) 8)\nto `true` or `false`.\n\nReduction got stuck at\n  (\u2191(scatter 8).toBitVec.toFin).beq \u2191(UInt32.toBitVec 8).toFin\n\nreverse_cold 1 Proof.lean:262:4: error: Tactic `decide` proved that the proposition\n  (if 0 < 8 then\n      lane\n        (count (fun s i => store s (8 - i) ((if 8 + 1 - i < 8 then lane s (8 + 1 - i) else default) + 1).toNat) 0 0\n          (8 + 2))\n        0\n    else default) =\n    8\nis false\n\nEXAMPLES PASSED\n",
+      null
+    ],
+    [
+      [
+        "control.py"
+      ],
+      0,
+      "TRIPLES 6\nTRIPLES 12\nTRIPLES 18\nTRIPLES 24\nTRIPLES 30\nTRIPLES 36\ncold 151.3415765 150.53309436111113\ndirect 158.323455 159.5344551111111\nsame 157.307051 156.45624233333334\nCONTROLS PASSED\n",
+      null
+    ]
+  ],
+  "sha256": "455c7c83168338660c0416fbc8ecb21afa6970957068c44981af97bf781bdd10"
+}

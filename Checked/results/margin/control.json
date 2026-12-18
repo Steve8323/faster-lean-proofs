@@ -1,0 +1,909 @@
+{
+  "code": {
+    "cold": "prelude\nimport Init.Notation\n                                                                           \n                                                      \nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := (n + 1) == n\nend TinyVM.DecideBench\n\n\nnamespace Item6\nset_option maxHeartbeats 4000000\nset_option linter.unusedSimpArgs false\n\nopen TinyVM.DecideBench\n#time theorem measured : trojanFalse 42 = false := Eq.refl false\nend Item6\n",
+    "direct": "prelude\nimport Init.Tactics\n                                                                           \n                                                      \nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := (n + 1) == n\nend TinyVM.DecideBench\n\n\nnamespace Item6\nset_option maxHeartbeats 4000000\nset_option linter.unusedSimpArgs false\n\nopen TinyVM.DecideBench\n#time theorem measured : trojanFalse 42 = false := by decide +kernel\nend Item6\n",
+    "same": "prelude\nimport Init.Tactics\n                                                                           \n                                                      \nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := (n + 1) == n\nend TinyVM.DecideBench\n\n\nnamespace Item6\nset_option maxHeartbeats 4000000\nset_option linter.unusedSimpArgs false\n\nopen TinyVM.DecideBench\n#time theorem measured : trojanFalse 42 = false := Eq.refl false\nend Item6\n"
+  },
+  "audit": {
+    "cold": {
+      "types": {
+        "Item6.measured": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `TinyVM.DecideBench.trojanFalse [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 42)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 42))))))\n  (Lean.Expr.const `Bool.false [])"
+      },
+      "log": "'Item6.measured' does not depend on any axioms\n",
+      "replay": "replaying Proof\n"
+    },
+    "direct": {
+      "types": {
+        "Item6.measured": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `TinyVM.DecideBench.trojanFalse [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 42)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 42))))))\n  (Lean.Expr.const `Bool.false [])"
+      },
+      "log": "'Item6.measured' does not depend on any axioms\n",
+      "replay": "replaying Proof\n"
+    },
+    "same": {
+      "types": {
+        "Item6.measured": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `TinyVM.DecideBench.trojanFalse [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 42)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 42))))))\n  (Lean.Expr.const `Bool.false [])"
+      },
+      "log": "'Item6.measured' does not depend on any axioms\n",
+      "replay": "replaying Proof\n"
+    }
+  },
+  "rows": [
+    {
+      "arm": "cold",
+      "i": 0,
+      "ms": 135.79194,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 0,
+      "ms": 161.793934,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 0,
+      "ms": 164.079346,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 1,
+      "ms": 157.696242,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 1,
+      "ms": 153.555063,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 1,
+      "ms": 152.347235,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 2,
+      "ms": 150.74689,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 2,
+      "ms": 162.726306,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 2,
+      "ms": 161.10705,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 3,
+      "ms": 154.371405,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 3,
+      "ms": 163.096146,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 3,
+      "ms": 120.564537,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 4,
+      "ms": 129.562061,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 4,
+      "ms": 140.358553,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 4,
+      "ms": 136.829032,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 5,
+      "ms": 156.203527,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 5,
+      "ms": 162.507901,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 5,
+      "ms": 156.524691,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "cold",
+      "i": 6,
+      "ms": 154.608758,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 6,
+      "ms": 161.97517,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 6,
+      "ms": 148.07511,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 7,
+      "ms": 151.015883,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 7,
+      "ms": 157.156688,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 7,
+      "ms": 183.15231,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 8,
+      "ms": 165.557438,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 8,
+      "ms": 159.975955,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 8,
+      "ms": 154.560571,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 9,
+      "ms": 166.099625,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 9,
+      "ms": 155.71793,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 9,
+      "ms": 161.506237,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 10,
+      "ms": 161.710421,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 10,
+      "ms": 138.473692,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 10,
+      "ms": 153.364467,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 11,
+      "ms": 148.611654,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 11,
+      "ms": 169.058344,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 11,
+      "ms": 148.783069,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "cold",
+      "i": 12,
+      "ms": 171.1133,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 12,
+      "ms": 170.618588,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 12,
+      "ms": 146.741099,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 13,
+      "ms": 138.350684,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 13,
+      "ms": 147.637516,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 13,
+      "ms": 158.542927,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 14,
+      "ms": 155.470468,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 14,
+      "ms": 152.843889,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 14,
+      "ms": 145.731205,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 15,
+      "ms": 155.988092,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 15,
+      "ms": 143.589649,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 15,
+      "ms": 146.934859,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 16,
+      "ms": 145.612155,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 16,
+      "ms": 140.521155,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 16,
+      "ms": 153.918928,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 17,
+      "ms": 157.468678,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 17,
+      "ms": 149.339716,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 17,
+      "ms": 148.187431,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "cold",
+      "i": 18,
+      "ms": 151.375608,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 18,
+      "ms": 176.899973,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 18,
+      "ms": 169.137108,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 19,
+      "ms": 155.579394,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 19,
+      "ms": 169.689325,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 19,
+      "ms": 181.426068,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 20,
+      "ms": 164.635773,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 20,
+      "ms": 169.364044,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 20,
+      "ms": 162.186869,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 21,
+      "ms": 158.103983,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 21,
+      "ms": 183.485705,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 21,
+      "ms": 153.510244,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 22,
+      "ms": 169.0814,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 22,
+      "ms": 163.307254,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 22,
+      "ms": 174.190092,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 23,
+      "ms": 146.807803,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 23,
+      "ms": 162.725302,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 23,
+      "ms": 137.0468,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "cold",
+      "i": 24,
+      "ms": 159.512369,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 24,
+      "ms": 178.074899,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 24,
+      "ms": 160.286321,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 25,
+      "ms": 154.949244,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 25,
+      "ms": 156.597995,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 25,
+      "ms": 156.196901,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 26,
+      "ms": 159.847316,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 26,
+      "ms": 155.902326,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 26,
+      "ms": 159.840707,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 27,
+      "ms": 156.76543,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 27,
+      "ms": 157.784947,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 27,
+      "ms": 158.098114,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 28,
+      "ms": 165.273387,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 28,
+      "ms": 145.852544,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 28,
+      "ms": 148.081334,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 29,
+      "ms": 160.050604,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 29,
+      "ms": 166.245806,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 29,
+      "ms": 149.425266,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "cold",
+      "i": 30,
+      "ms": 150.393133,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 30,
+      "ms": 143.473494,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 30,
+      "ms": 164.474784,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 31,
+      "ms": 133.892057,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 31,
+      "ms": 141.194179,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 31,
+      "ms": 144.06793,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "direct",
+      "i": 32,
+      "ms": 145.748251,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 32,
+      "ms": 157.62024,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 32,
+      "ms": 164.073328,
+      "rc": 0,
+      "log": "time: 13ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 33,
+      "ms": 148.764281,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 33,
+      "ms": 152.563679,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 33,
+      "ms": 151.307545,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "same",
+      "i": 34,
+      "ms": 157.457414,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "cold",
+      "i": 34,
+      "ms": 144.045771,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11200
+    },
+    {
+      "arm": "direct",
+      "i": 34,
+      "ms": 150.777216,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "same",
+      "i": 35,
+      "ms": 152.2233,
+      "rc": 0,
+      "log": "time: 1ms\n",
+      "size": 11272
+    },
+    {
+      "arm": "direct",
+      "i": 35,
+      "ms": 165.533865,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 12448
+    },
+    {
+      "arm": "cold",
+      "i": 35,
+      "ms": 142.032263,
+      "rc": 0,
+      "log": "time: 2ms\n",
+      "size": 11200
+    }
+  ],
+  "query": "namespace Item6\nset_option maxHeartbeats 4000000\nset_option linter.unusedSimpArgs false\n\nopen TinyVM.DecideBench\n#time theorem measured : trojanFalse 42 = false := by decide +kernel\nend Item6\n",
+  "control": "-- Same source definitions as the original implementation-override control,\n-- with no dependency on the old tactic and its axiom.\nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := (n + 1) == n\nend TinyVM.DecideBench\n",
+  "src": {
+    "mini.py": "\"\"\"Generate an isolated Boolean equality check in the small Init dialect.\"\"\"\nfrom pathlib import Path\nimport re, sys, os\nfrom bundle import generate,header\n\ndef compile_bool(arm,defs,query):\n    if arm not in ['direct','same','cold']: raise ValueError(arm)\n    code=generate(defs,query,'direct' if arm=='direct' else 'cold')\n    if arm!='direct' and not re.search(r' := Eq\\.refl (true|false)$',code,re.M):\n        raise ValueError('expected a simple Boolean comparison')\n    lib='Init.Notation' if arm=='cold' else 'Init.Tactics'\n    assert code.startswith(header)\n    code=code[len(header):]\n    return 'prelude\\nimport '+lib+'\\n'+code\n\nif __name__=='__main__':\n    arm,query,*defs=sys.argv[1:]\n    code=compile_bool(arm,[Path(f).read_text() for f in defs],Path(query).read_text())\n    if Path('Proof.olean').exists() or Path('Proof.lean').exists(): raise FileExistsError('output directory is not empty')\n    Path('Proof.lean').write_text(code)\n    os.execvp('lean',['lean','-M4800','-j1','-DElab.async=false','-o','Proof.olean','Proof.lean'])\n",
+    "control.py": "from pilot import *\nimport itertools,statistics\nfrom mini_audit import audit\nhere=D\narms=['cold','direct','same']\norders=list(itertools.permutations(arms))\ncontrol=(here/'Control.lean').read_text()\nq=(here/'DirectSeven.lean').read_text()\nq=q[q.index('namespace Item6'):]\nresult=Path('control.json')\nassert __debug__ and not result.exists()\nreport=dict(code={},audit={},rows=[],query=q,control=control,src={n:(here/n).read_text() for n in ['mini.py','control.py','bundle.py','mini_audit.py']})\nwith tempfile.TemporaryDirectory(dir=here) as parent:\n    f=Path(parent)/'Input.lean'\n    f.write_text(q)\n    def run(arm,i):\n        with tempfile.TemporaryDirectory(dir=parent) as tmp:\n            d=Path(tmp)\n            assert not list(d.iterdir())\n            cmd=[sys.executable,'-B',str(here/'mini.py'),arm,str(f),str(here/'Control.lean')]\n            env=dict(os.environ,LEAN_PATH=tmp,LEAN_NUM_THREADS='1',LEAN_IMPORT_WORKERS='1')\n            start=time.perf_counter_ns()\n            r=sp.run(cmd,cwd=d,env=env,capture_output=True,text=True,timeout=30)\n            ms=(time.perf_counter_ns()-start)/1e6\n            code=(d/'Proof.lean').read_text()\n            log=r.stdout+r.stderr\n            if i<0:\n                assert r.returncode!=0 and not (d/'Proof.olean').exists() and 'error:' in log,log[:400]\n                report['negative']=dict(rc=r.returncode,code=code,log=log)\n                return\n            assert r.returncode==0 and 'sorry' not in log,log[:400]\n            assert report['code'].setdefault(arm,code)==code\n            report['rows'].append(dict(arm=arm,i=i,ms=ms,rc=r.returncode,log=log,size=(d/'Proof.olean').stat().st_size))\n            if i==0:\n                a=audit(d,['Item6.measured'])\n                report['audit'][arm]=a\n                assert a['types']==report['audit']['cold']['types']\n    for i in range(36):\n        for arm in orders[i%6]: run(arm,i)\n        if i%6==5: print('TRIPLES',i+1,flush=True)\n    f.write_text(q.replace(' = false :=',' = true :='))\n    run('cold',-1)\nfor arm in arms:\n    times=[r['ms'] for r in report['rows'] if r['arm']==arm]\n    print(arm,statistics.median(times),statistics.mean(times))\nresult.write_text(json.dumps(report,indent=2))\nprint('CONTROLS PASSED')\n",
+    "bundle.py": "\"\"\"Build standalone proof batches from trusted, self-contained Lean definitions.\"\"\"\nfrom pathlib import Path\nimport os,sys,re\nroot=Path(__file__).resolve().parent\nname=r\"[A-Za-z_][A-Za-z_0-9'!?]*(?:\\.[A-Za-z_][A-Za-z_0-9'!?]*)*\"\n\ndef strip_comments(s):\n    \"\"\"Flat comments and ordinary string literals in the standalone input dialect.\"\"\"\n    def replace(m):\n        t=m[0]\n        if t.startswith('\"'): return t\n        if '/-' in t[2:]: raise ValueError('nested block comments not supported')\n        return re.sub(r'[^\\n]', ' ', t)\n    return re.sub(r'\"(?:[^\"\\\\]|\\\\.)*\"|(?s:/-.*?-/)|--[^\\n]*',replace,s)\n\n\n# One import set for proof-only batches on either arm. Full-source controls use Init.\nheader=\"\"\"module\nprelude\npublic import Init.Data.String.Basic\npublic import Init.Data.Range.Lemmas\npublic import Init.Data.UInt.Bitwise\npublic import Init.Data.BitVec.Bitblast\npublic import Init.Data.BitVec.Package\npublic import Init.WFTactics\npublic import Init.WFComputable\npublic import Init.SimpLemmas\npublic import Init.Simproc\npublic import Init.Data.List.Nat.Range\npublic import Init.ByCases\npublic import Init.Omega\npublic import Init.NotationExtra\npublic import Init.Ext\n\npublic import Init.Data.BitVec.Bootstrap\npublic import Init.Data.Array.Bootstrap\npublic import Init.Data.List.Monadic\npublic import Init.Data.List.Range\npublic import Init.Data.Array.Lemmas\npublic import Init.Data.String.Lemmas.Basic\npublic import Init.Data.ByteArray.Lemmas\npublic import Init.Data.UInt.Lemmas\npublic import Init.Data.BitVec.Lemmas\npublic import Init.Data.Nat.Mod\nimport all Init.Data.Range.Basic\npublic section\n\"\"\"\n\ndef state_widths(body):\n    \"\"\"Discover tuple candidates from assignments at the same loop nesting level.\"\"\"\n    for loop in re.finditer(r'^( *)for .+ do *$', body, re.M):\n        updates=set()\n        for line in body[loop.end():].splitlines():\n            if not line.strip(): continue\n            indent=len(line)-len(line.lstrip())\n            if indent<=len(loop[1]): break\n            if indent==len(loop[1])+2:\n                updates.update(re.findall(r'(?:^|;) *(\\w+) *:=',line))\n        if len(updates)>1:\n            yield len(updates)\n\ndef tuple_rule(n):\n    \"\"\"Conjugate a fold by the retraction UInt32 -> Nat -> UInt32 for each field.\"\"\"\n    t=' \u00d7 '.join(['UInt32']*n)\n    u=t.replace('UInt32','Nat')\n    def fields(fn):\n        return '('+', '.join(fn+' (s'+'.2'*i+('.1' if i<n-1 else '')+')' for i in range(n))+')'\n    return f\"\"\"namespace Checked.Tuple{n}\nnoncomputable def encode (s : {t}) : {u} := {fields('UInt32.toNat')}\nnoncomputable def decode (s : {u}) : {t} := {fields('UInt32.ofNat')}\ntheorem lower {{\u03b2 : Type}} (xs : List \u03b2) (f : ({t}) \u2192 \u03b2 \u2192 ({t})) (z : {t}) :\n    xs.foldl f z = decode (xs.foldl (fun s i => encode (f (decode s) i)) (encode z)) := by\n  have hinv (x : {t}) : decode (encode x) = x := by simp only [encode, decode, UInt32.ofNat_toNat]\n  exact (hinv _).symm.trans (congrArg decode (List.foldl_hom encode (fun x y => by simp only [hinv])).symm)\nend Checked.Tuple{n}\n\"\"\"\n\ndef tuple_steps(seen,libs,script):\n    widths=sorted(set(state_widths('\\n'.join(seen.values()))))\n    if not widths: return script\n    rules=[]\n    for n in widths:\n        ns='Checked.Tuple'+str(n)\n        if ns not in libs: libs[ns]=tuple_rule(n)\n        rules.extend(ns+'.'+x for x in ['lower','encode','decode'])\n    rules.extend(n for n,b in seen.items() if 'private def ' in b and ': UInt32 :=' in b and ('<<<' in b or '>>>' in b))\n    rules.extend(\"\"\"Prod.fst Prod.snd UInt32.toNat_xor UInt32.toNat_or UInt32.toNat_and\n       UInt32.toNat_not UInt32.toNat_shiftRight UInt32.toNat_shiftLeft UInt32.toNat_add\n       UInt32.toNat_ofNat' UInt32.toNat_ofNat Nat.mod_mod Nat.reducePow Nat.reduceMod\"\"\".split())\n    return script.replace('get, atIdx]', 'get, atIdx, '+', '.join(rules)+']')\n\ndef format_steps(raw, seen, ds, first_line, libs, script):\n    \"\"\"Compare literal strings and concatenated character loops on their character lists.\"\"\"\n    formatters=[n for n,b in seen.items() if re.search(r': String *:=',b)]\n    if not any('Array Char' in seen[n] and '.push ' in seen[n] for n in formatters): return script\n    joins=[n for n in formatters if '++' in seen[n]]\n    if len(joins)!=1: return script\n    op=joins[0]\n    t=re.search(r'\\(\\w+ *: *('+name+r')\\) *: String *:=',seen[op])\n    if not t: return script\n    typ=t[1] if '.' in t[1] or not ds[op][0] else ds[op][0]+'.'+t[1]\n    lines=raw.splitlines(keepends=True)\n    literals={}\n    for n,b in seen.items():\n        i=first_line[n]\n        for lit in re.findall(r'==\\s*\"([A-Za-z0-9]+)\"',''.join(lines[i:i+b.count('\\n')])):\n            literals.setdefault(lit,'literal'+str(len(literals)))\n    if not literals: return script\n    key='Checked.Format'+str(len(libs))\n    ls=''\n    for lit, ident in literals.items():\n        chars='['+','.join(map(repr,lit))+']'\n        ls+=f'theorem {ident} : \"{lit}\" = String.ofList {chars} := Eq.refl \"{lit}\"\\n'\n    libs[key]=f\"\"\"namespace {key}\ntheorem pushMap (xs : List Nat) (f : Nat \u2192 Char) (s : String) :\n    xs.foldl (fun t i => t.push (f i)) s = s ++ String.ofList (xs.map f) := by\n  induction xs generalizing s with\n  | nil => simp\n  | cons x xs ih => rw [List.foldl_cons, ih, List.map_cons, String.ofList_cons, \u2190 String.append_assoc, String.append_singleton]\ntheorem listEq (a b : List Char) : (String.ofList a == String.ofList b) = (a == b) := by\n  exact Bool.eq_iff_iff.mpr (beq_iff_eq.trans (String.ofList_inj.trans beq_iff_eq.symm))\ntheorem charList (a : Array Char) (i : Nat) : a[i]! = a.toList[i]! := by\n  exact Array.getElem!_toList.symm\n\n{ls}\nnoncomputable def formatted (x : {typ}) : {{l : List Char // {op} x = String.ofList l}} := by\n  refine' \u27e8_, _\u27e9\n  rotate_left\n  simp -implicitDefEqProofs -failIfUnchanged only [{', '.join(formatters)}, pushMap,\n    String.empty_append, \u2190 String.ofList_append, charList, loop, pure_bind, Id.run_pure, Nat.sub_zero]\n  rfl\ntheorem fmt (x : {typ}) : {op} x = String.ofList (formatted x).val := (formatted x).property\nnoncomputable def fmtEq (x : {typ}) (l : List Char) : Bool := (formatted x).val == l\ntheorem fmtEqDef (x : {typ}) (l : List Char) : ({op} x == String.ofList l) = fmtEq x l := by\n  rw [fmt, listEq]\n  rfl\nend {key}\n\"\"\"\n    rules=', '.join(key+'.'+r for r in ['fmtEqDef',*literals.values()])\n    return script.replace('count_eq, wordList]', 'count_eq, wordList, '+rules+']')\n\ndef outer_count(body):\n    \"\"\"Follow straight-line local definitions feeding a nested range bound.\"\"\"\n    lines=body.splitlines()\n    for i,line in enumerate(lines):\n        loop=re.fullmatch(r'  for \\w+ in \\[:(\\w+)\\] do *',line)\n        if not loop: continue\n        nested=[]\n        for l in lines[i+1:]:\n            if not l.strip(): continue\n            if not l.startswith('    '): break\n            nested.append(l)\n        if not any('.set!' in l for l in nested): continue\n        bound=loop[1]\n        needed={bound}\n        context=[]\n        for l in reversed(lines[:i]):\n            m=re.fullmatch(r'  let (\\w+)(?: *: *Nat)? *:= *(.+)',l)\n            if m and m[1] in needed:\n                context.append(l.strip())\n                needed.remove(m[1])\n                needed.update(re.findall(r'\\w+',m[2]))\n        if context:\n            return '; '.join(context[::-1]+[bound])\n\ndef share_transform(seen,ds,libs,script,hints):\n    \"\"\"Specialize one loop once, with its length proved separately at each use.\"\"\"\n    for fn,body in seen.items():\n        if not ('.set!' in body and 'ByteArray' in body): continue\n        t=re.search(r'\\((\\w+) *: *ByteArray\\) *: *('+name+r') *:=',body)\n        if not t: continue\n        count=outer_count(body)\n        if not count: continue\n        arg=t[1]\n        typ=t[2] if '.' in t[2] or not ds[fn][0] or t[2] in ('Nat','UInt32','Bool','UInt64') else ds[fn][0]+'.'+t[2]\n        ns='Checked.Translate'+str(len(libs))\n        guard=f'({arg} : ByteArray) (h : ({count}) = 1)'\n        prefix='count_eq, wordList'\n        fmt=re.search(r'count_eq, wordList, (Checked\\.Format[^\\]]+)',script)\n        small=script.replace(hints+', loop',fn+', loop').replace('disch := decide +kernel','disch := assumption')\n        if fmt: small=small.replace(prefix+', '+fmt[1],prefix)\n        small=small.replace('    decide +kernel','    rfl')\n        libs[ns]=f\"\"\"namespace {ns}\nnoncomputable def lowered {guard} : {{ t : {typ} // {fn} {arg} = t }} := by\n    refine' \u27e8_, _\u27e9\n    rotate_left\n    {small}\ntheorem translated {guard} : {fn} {arg} = (lowered {arg} h).val := (lowered {arg} h).property\nend {ns}\n\"\"\"\n        items=[n if n!=fn else ns+'.translated' for n in hints.split(', ')]\n        if fmt: items.append(fmt[1])\n        return ('simp -implicitDefEqProofs (disch := decide +kernel) only ['+\n                ', '.join(items)+']\\n    decide +kernel')\n    return script\n\ndef generate(sources,proofs,arm='cold'):\n    direct=arm=='direct'\n    raw='\\n'.join(sources)+'\\n'\n    queries=re.sub(r'^import '+name+r' *\\n','',proofs,flags=re.M)\n    if arm=='stock': return raw+queries\n    raw=strip_comments(raw)\n    text=re.sub(r'\"(?:[^\"\\\\]|\\\\.)*\"',' ',raw)\n    implementations=set(re.findall(r'implemented_by +('+name+r')',text))\n    overrides=set(re.findall(r'@\\[implemented_by [^\\]]+\\]\\s*def +('+name+r')',text))\n    first_line={}\n    if re.search(r'\\b(axiom|sorry|admit|native_decide)\\b',text): raise ValueError('unsupported source')\n    ds={}\n    scope=[]\n    blocks=list(re.finditer(r'^(private +)?(def|namespace|end|inductive|structure) +('+name+r')',text,re.M))\n    for i,m in enumerate(blocks):\n        private,kind,n=m.groups()\n        if kind=='namespace': scope.append(n); continue\n        if kind=='end':\n            if scope.pop()!=n: raise ValueError('namespace')\n            continue\n        if kind!='def': continue\n        stop=blocks[i+1].start() if i+1<len(blocks) else len(text)\n        key='.'.join(scope+[n])\n        if key in ds: raise ValueError('duplicate '+key)\n        first_line[key]=text.count('\\n',0,m.start())\n        ds[key]=('.'.join(scope),text[m.start():stop],not private)\n    libs={}\n    steps={}\n    used=set()\n    complete=True\n    hits=0\n    def select(m):\n        nonlocal complete,hits\n        hits+=1\n        start,head,tail=m.groups()\n        scopes=re.findall(r'^open ('+name+r')$',queries[:m.start()],re.M)\n        roots=sorted({k for k in [head]+[ns+'.'+head for ns in scopes] if k in ds})\n        if len(roots)!=1:\n            complete=False\n            return m[0]\n        todo=roots[:]\n        seen={}\n        for n in todo:\n            if n in seen: continue\n            ns,b,public=ds[n]\n            seen[n]=b\n            for tok in re.finditer(name,b):\n                word=tok[0]\n                for ref in (word,ns+'.'+word):\n                    if ref in ds: todo.append(ref)\n                if '.' in word or (tok.start() and b[tok.start()-1]=='.'):\n                    methods=[x for x in ds if x.startswith(ns+'.') and x.endswith('.'+word.split('.')[-1])]\n                    if len(methods)==1: todo.append(methods[0])\n        used.update(seen)\n        if direct: return m[0]\n        body='\\n'.join(seen.values())\n        expr=start+head+tail\n        if '.set!' in body and 'Array' in body: lib,tac='ColdBytes','cold_bytes'\n        elif 'UInt32' in body and 'for ' in body: lib,tac='ColdWords','cold_words'\n        elif 'BitVec' in body and '<<<' in body and '&&&' in body: lib,tac='Circuit','reduce_circuit'\n        elif '.all ' in body and 'let rec ' in body:\n            from string import Template\n            for fn,b in seen.items():\n                maker=re.search(r'let rec (\\w+) : Nat \u2192 Nat \u2192 (\\w+) \u2192 List Nat \u2192',b)\n                test=re.search(r'\\.all +\\(\\w+\\.(\\w+) +\u00b7\\)',b)\n                add=re.search(r'\\(\\w+\\.(\\w+) [^()]+\\) \\(\\S+ ::',b)\n                if not (maker and add and test): continue\n                ns=ds[fn][0]\n                tree=ns+'.'+maker[2]\n                lookup=tree+'.'+test[1]\n                insert=tree+'.'+add[1]\n                if lookup not in seen or insert not in seen: continue\n                ctors=re.search(r'inductive '+maker[2]+r' where\\s*\\| (\\w+)\\s*\\| (\\w+) ',text)\n                if not ctors: continue\n                builder=fn+'.'+maker[1]\n                law='Checked.Member.'+builder+'.allInserted'\n                # Recognize a full traversal, membership, and out-of-range lookup.\n                order=re.search(r'let +(\\w+) *:= *\\w+\\.(\\w+) *\\[\\]',b)\n                sorted_by=order and re.search(r'\\b(\\w+) +'+re.escape(order[1])+r'\\s*&&',b)\n                init=re.search(r'\\b'+re.escape(maker[1])+r' +\\w+ +(\\d[\\d_]*) +\\.'+re.escape(ctors[1])+r' *\\[\\]',b)\n                probe=re.search(r'!\\s*\\(\\w+\\.'+re.escape(test[1])+r' +(\\d[\\d_]*)\\)',b)\n                modulus=re.search(r'%\\s*(\\d[\\d_]*)\\s*\\n',b)\n                if (sorted_by and init and probe and modulus and 0 < int(modulus[1]) <= int(probe[1])\n                        and tree+'.'+order[2] in seen and ns+'.'+sorted_by[1] in seen\n                        and re.search(r' = true$',tail)):\n                    libs[law]=Template((root/'Law.txt').read_text()).substitute(\n                        space=law.rsplit('.',1)[0],builder=builder,tree=tree,leaf=ctors[1],node=ctors[2],\n                        insert=insert,lookup=lookup,order=tree+'.'+order[2],sorted=ns+'.'+sorted_by[1],\n                        limit=modulus[1],check=fn,seed=init[1],missing=probe[1])\n                    return expr+' := '+law+' _'\n                law+='Only'\n                libs[law]=Template((root/'Member.txt').read_text()).substitute(law=law,builder=builder,tree=tree,leaf=ctors[1],node=ctors[2],insert=insert,lookup=lookup)\n                eqs=', '.join(n+'.eq_def' for n in seen if n==fn or n==roots[0])\n                return (expr+' := by\\n  simp -implicitDefEqProofs only ['+eqs+']\\n  rw [\u2190 Prod.eta ('+builder+' _ _ _ [])]\\n  dsimp only\\n  simp -implicitDefEqProofs only ['+law+', Bool.and_true, Bool.true_and]\\n  decide +kernel')\n            return m[0]\n        elif 'termination_by' in body and '%' in body and re.fullmatch(r'[ ()0-9^+*/%=-]+',tail):\n            return start+head+re.sub('[0-9]+',r'(\\g<0> : Nat)',tail)+' := by decide +kernel'\n        elif len(seen)==1 and '==' in body and re.search(' = (true|false)$',tail):\n            return expr+' := Eq.refl '+tail.split()[-1]\n        else: return m[0]\n        if lib not in libs:\n            src=(root/(lib+'.lean')).read_text()\n            prefix,script=src.split('macro \"'+tac+'\"',1)\n            libs[lib]=re.sub(r'open (\\S+) in\\s*$',r'open \\1\\n',prefix)\n            steps[lib]=script.split(chr(96)+'(tactic| (',1)[1].strip()[:-2].rstrip()\n        hints=', '.join(n for n in seen if ds[n][2] and not (lib=='ColdBytes' and re.search(r': String *:=',seen[n]) and 'Array' not in seen[n]))\n        script=steps[lib].replace('$[$hs:ident],*',hints)\n        if lib=='ColdBytes':\n            script=tuple_steps(seen,libs,script)\n            script=format_steps(raw,seen,ds,first_line,libs,script)\n            script=share_transform(seen,ds,libs,script,hints)\n        return expr+' := by\\n    '+script\n    out=re.sub(r'^((?:#time )?theorem '+name+r' *: *)('+name+r')([^\\n]*) := by decide \\+kernel$',select,queries,flags=re.M)\n    if complete and used and len(re.findall(r'^(?:#time )?theorem ',queries,re.M))==hits:\n        lines=raw.splitlines(keepends=True)\n        for n,(ns,b,public) in ds.items():\n            if n in used or '@[' in b or n.split('.')[-1] in implementations: continue\n            i=first_line[n]\n            if i>0 and '@[' in lines[i-1]: continue\n            for j in range(i,i+b.count('\\n')): lines[j]=''\n        raw=''.join(lines)\n    # Skip default instance generation for plain word records used only as\n    # containers. The accepted source dialect requires projections for these\n    # records. Any remaining instance use must still elaborate in Lean.\n    if not re.search(r'\\b(?:repr\\w*|instRepr\\w*|instBEq\\w*|default|inferInstance)\\b',raw+queries):\n        raw=re.sub(r'(?m)^(structure \\w+ where\\n(?: +\\w+ *: *UInt(?:8|16|32|64) *\\n)+) +deriving (?:Repr|DecidableEq|BEq|Inhabited)(?:, *(?:Repr|DecidableEq|BEq|Inhabited))* *$',r'\\1',raw)\n    code=header+raw+'\\n'.join(libs.values())+'\\n'+out\n    def proofdef(m):\n        if m[2] in implementations or m[2] in overrides: return m[0]\n        # Make local recursive auxiliaries visible to the generated proof.\n        expose='@[expose] ' if not m[1] and re.match(r'[^\\n]*\\n +let rec ', code[m.end():]) else ''\n        return expose+(m[1] or '')+'noncomputable def '+m[2]\n    return re.sub(r'^(private )?def +('+name+r')',proofdef,code,flags=re.M)\n\nif __name__=='__main__':\n    arm,variant,proof,*defs=sys.argv[1:]\n    if arm not in ['direct','cold','stock'] or variant!='standard': raise ValueError('unsupported mode')\n    s=generate([Path(f).read_text() for f in defs],Path(proof).read_text(),arm)\n    if Path('Proof.olean').exists() or Path('Proof.lean').exists(): raise FileExistsError('use an empty output directory')\n    Path('Proof.lean').write_text(s)\n    os.execvp('lean',['lean','-M4800','-j1','-DElab.async=false','-Dlinter.all=false','-o','Proof.olean','Proof.lean'])\n",
+    "mini_audit.py": "from pilot import *\ndef audit(d,names):\n    lines=['import Proof','import Lean.Elab.Command','open Lean']\n    for n in names:\n        lines.extend(['#print axioms '+n,'run_cmd do','  let ci \u2190 getConstInfo '+chr(96)+n,'  IO.FS.writeFile \"'+n+'.txt\" (reprStr ci.type)'])\n    (d/'Audit.lean').write_text('\\n'.join(lines)+'\\n')\n    def check(command):\n        r=sp.run(command,cwd=d,env=dict(os.environ,LEAN_PATH=str(d)),stdout=sp.PIPE,stderr=sp.STDOUT,text=True)\n        if r.returncode: raise ValueError(r.stdout[:700])\n        return r.stdout\n    log=check(['lean','-M4800','-j1','-DElab.async=false','Audit.lean'])\n    for n in names:\n        deps=re.findall(\"'\"+re.escape(n)+r\"' depends on axioms: \\[([^\\]]+)\\]\",log)\n        assert \"'\"+n+\"' does not depend on any axioms\" in log or (len(deps)==1 and set(deps[0].split(', '))<={'propext','Classical.choice','Quot.sound'}),log\n    types={n:(d/(n+'.txt')).read_text() for n in names}\n    replay=check(['leanchecker','-v','Proof'])\n    assert 'replaying Proof' in replay,replay\n    return dict(types=types,log=log,replay=replay)\n\n"
+  },
+  "negative": {
+    "rc": 1,
+    "code": "prelude\nimport Init.Notation\n                                                                           \n                                                      \nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := (n + 1) == n\nend TinyVM.DecideBench\n\n\nnamespace Item6\nset_option maxHeartbeats 4000000\nset_option linter.unusedSimpArgs false\n\nopen TinyVM.DecideBench\n#time theorem measured : trojanFalse 42 = true := Eq.refl true\nend Item6\n",
+    "log": "Proof.lean:18:50: error: Type mismatch\n  Eq.refl true\nhas type\n  true = true\nbut is expected to have type\n  trojanFalse 42 = true\ntime: 3ms\n"
+  }
+}

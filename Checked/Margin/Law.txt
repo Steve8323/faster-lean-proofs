@@ -1,0 +1,115 @@
+namespace $space
+theorem branch {α : Type} {p : Prop} [d : Decidable p] {a b : α}
+    (q : α → Prop) (l : p → q a) (r : ¬p → q b) : q (if p then a else b) :=
+  Decidable.byCases (p := p)
+    (fun h => Eq.subst (motive := q) (ite_eq_left h).symm (l h))
+    (fun h => Eq.subst (motive := q) (ite_eq_right h).symm (r h))
+
+theorem both {x y : Bool} (h : x = true) (g : y = true) : (x && y) = true :=
+  congr (congrArg Bool.and h) g
+
+def Bound (t : $tree) : Nat → Nat → Prop :=
+  $tree.rec (motive := fun _ => Nat → Nat → Prop)
+    (fun lo hi => lo ≤ hi)
+    (fun k _ _ left right lo hi => lo ≤ k ∧ k < hi ∧ left lo k ∧ right (k+1) hi) t
+
+theorem inside {t : $tree} {lo hi x : Nat} (h : Bound t lo hi)
+    (a : lo ≤ x) (b : x < hi) : Bound ($insert t x) lo hi := by
+  induction t generalizing lo hi with
+  | $leaf => exact ⟨a, b, a, b⟩
+  | $node k l r il ir =>
+    exact branch (fun z => Bound z lo hi)
+      (fun lt => ⟨h.1, h.2.1, il h.2.2.1 a lt, h.2.2.2⟩)
+      (fun _ => branch (fun z => Bound z lo hi)
+        (fun gt => ⟨h.1, h.2.1, h.2.2.1, ir h.2.2.2 gt b⟩)
+        (fun _ => h))
+
+def Sorted (lo : Nat) (xs : List Nat) : Prop :=
+  $sorted xs = true ∧ ∀ x xs', xs = x :: xs' → lo ≤ x
+
+theorem inorder {t : $tree} {lo hi : Nat} (h : Bound t lo hi)
+    {acc : List Nat} (a : Sorted hi acc) : Sorted lo ($order t acc) := by
+  induction t generalizing lo hi acc with
+  | $leaf => exact ⟨a.1, fun x xs e => Nat.le_trans h (a.2 x xs e)⟩
+  | $node k l r il ir =>
+    have prepend (ys : List Nat) (h : Sorted (k+1) ys) : Sorted k (k :: ys) := by
+      refine ⟨?_, by intro _ _ he; cases he; exact Nat.le_refl k⟩
+      cases ys with
+      | nil => rfl
+      | cons x xs =>
+        have lt : k < x := h.2 x xs rfl
+        exact both (decide_eq_true lt) h.1
+    exact il h.2.2.1 (prepend _ (ir h.2.2.2 a))
+
+theorem absent {t : $tree} {lo hi x : Nat} (h : Bound t lo hi)
+    (a : hi ≤ x) : $lookup t x = false := by
+  induction t generalizing lo hi with
+  | $leaf => rfl
+  | $node k l r il ir =>
+    have hlt := Nat.lt_of_lt_of_le h.2.1 a
+    have hne : ¬(x == k) = true := fun e =>
+      Nat.lt_irrefl k ((Nat.eq_of_beq_eq_true e) ▸ hlt)
+    exact branch (· = false) (fun e => False.elim (hne e)) (fun _ =>
+      branch (· = false) (fun lt => False.elim (Nat.lt_asymm hlt lt)) (fun _ => ir h.2.2.2 a))
+
+theorem universal (n seed missing : Nat) (hmiss : $limit ≤ missing) :
+    (let (t, xs) := $builder n seed .$leaf []
+     $sorted ($order t []) && xs.all ($lookup t) && !($lookup t missing)) = true := by
+  have same (x : Nat) : (x == x) = true :=
+    Nat.rec (motive := fun x => (x == x) = true) rfl (fun _ h => h) x
+  have add (t : $tree) (x y : Nat) :
+      x = y ∨ $lookup t x = true → $lookup ($insert t y) x = true := by
+    induction t with
+    | $leaf =>
+      intro h
+      have e := h.resolve_right (by intro e; cases e)
+      exact branch (· = true) (fun _ => rfl) (fun h => False.elim (h (e ▸ same x)))
+    | $node k l r ihl ihr =>
+      intro h
+      have path (u v : $tree)
+          (le : x < k → x = y ∨ $lookup l x = true → $lookup u x = true)
+          (ge : ¬x < k → x = y ∨ $lookup r x = true → $lookup v x = true) :
+          $lookup (.$node k u v) x = true :=
+        branch (· = true) (fun _ => rfl) (fun ne =>
+          have get := h.imp_right (fun e =>
+            Eq.trans (ite_eq_right ne (t := true)
+              (e := if x < k then $lookup l x else $lookup r x)).symm e)
+          branch (· = true)
+            (fun lt => le lt (get.imp_right (fun e => Eq.trans (ite_eq_left lt).symm e)))
+            (fun gt => ge gt (get.imp_right (fun e => Eq.trans (ite_eq_right gt).symm e))))
+      exact branch (fun z => $lookup z x = true)
+        (fun hy => path _ r (fun _ => ihl)
+          (fun gt h => h.resolve_left (fun e => gt (e.symm ▸ hy))))
+        (fun ge => branch (fun z => $lookup z x = true)
+          (fun hy => path l _ (fun lt h => h.resolve_left (fun e => Nat.lt_asymm hy (e ▸ lt)))
+            (fun _ => ihr))
+          (fun le => h.elim (fun e =>
+            have eq : x = k := e.trans (Nat.le_antisymm (Nat.le_of_not_gt le) (Nat.le_of_not_gt ge))
+            branch (· = true) (fun _ => rfl) (fun ne => False.elim (ne (eq ▸ same x))))
+            id))
+  have consMem {x y : Nat} {ys : List Nat} (h : x ∈ y :: ys) : x = y ∨ x ∈ ys := by
+    cases h with
+    | head => exact Or.inl rfl
+    | tail _ hy => exact Or.inr hy
+  have all (xs : List Nat) (f : Nat → Bool) (h : ∀ x ∈ xs, f x = true) : xs.all f = true := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih =>
+      exact List.all_cons.trans (both (h x (.head _)) (ih (fun y hy => h y (.tail _ hy))))
+
+  have run (fuel s : Nat) (t : $tree) (xs : List Nat)
+      (h : Bound t 0 $limit) (m : ∀ x ∈ xs, $lookup t x = true) :
+      (let (t', ys) := $builder fuel s t xs
+       $sorted ($order t' []) && ys.all ($lookup t') && !($lookup t' missing)) = true := by
+    induction fuel generalizing s t xs with
+    | zero =>
+      have e : Sorted $limit [] := ⟨rfl, by intro _ _ h; cases h⟩
+      exact both (both (inorder h e).1 (all _ _ m)) (congrArg Bool.not (absent h hmiss))
+    | succ fuel ih =>
+      exact ih _ _ _ (inside h (Nat.zero_le _) (Nat.mod_lt _ (by decide)))
+        (fun x hx => add _ _ _ ((consMem hx).imp_right (m x)))
+  exact run n seed .$leaf [] (Nat.zero_le _) (by intro _ h; cases h)
+
+theorem allInserted (n : Nat) : $check n = true :=
+  universal n $seed $missing (by decide)
+end $space

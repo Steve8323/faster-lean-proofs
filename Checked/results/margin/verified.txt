@@ -1,0 +1,29 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+model name	: unknown
+Linux-4.19.0-gvisor-x86_64-with-glibc2.36
+Verified source tokens, emitted code, commands, matching types and per-theorem axioms, replay logs, build rows.
+direct wall ms [9775.081, 9655.374, 9660.034, 9463.803, 9678.65, 9604.583, 9777.011, 9601.416, 9697.494, 9790.929]
+stock wall ms [12971.844, 12911.458]
+cold wall ms [3260.323, 2521.505, 2532.955, 2588.094, 2642.295, 2520.747, 2654.541, 2621.68, 2496.853, 2726.562]
+direct over cold [2.9982, 3.8292, 3.8137, 3.6567, 3.663, 3.8102, 3.6831, 3.6623, 3.8839, 3.5909]
+lowest pair 2.9982x, max 3.8839x, slowest optimized vs fastest direct 2.9027x
+first 9775.081 / 3260.323 = 2.9982x, median 9669.342 / 2604.887 = 3.7120x, median ratio 3.6730x, total 3.6402x, at least 3x 9/10
+CRC-32             4703.50 /   260.50 ms   wins/ties/losses 10/0/0
+SHA-256            3219.00 /   270.00 ms   wins/ties/losses 10/0/0
+Tree                378.00 /     1.00 ms   wins/ties/losses 10/0/0
+Adder               600.00 /    67.00 ms   wins/ties/losses 10/0/0
+Mersenne             33.50 /    32.50 ms   wins/ties/losses 5/1/4
+GCD                  19.50 /     6.00 ms   wins/ties/losses 10/0/0
+Override              2.00 /     1.00 ms   wins/ties/losses 4/5/1
+Other wall time     696.06 /  1964.19 ms   wins/ties/losses 0/0/10
+stock over cold [3.9787, 4.7354]
+lowest pair 3.9787x, max 4.7354x, slowest optimized vs fastest direct 3.9602x
+first 12971.844 / 3260.323 = 3.9787x, median 12941.651 / 2993.442 = 4.3233x, median ratio 4.3571x, total 4.3233x, at least 3x 2/2
+CRC-32             4628.00 /   276.50 ms   wins/ties/losses 2/0/0
+SHA-256            3066.50 /   335.00 ms   wins/ties/losses 2/0/0
+Tree                371.50 /     1.00 ms   wins/ties/losses 2/0/0
+Adder               568.50 /    70.00 ms   wins/ties/losses 2/0/0
+Mersenne             34.50 /    33.50 ms   wins/ties/losses 1/0/1
+GCD                  19.00 /     6.00 ms   wins/ties/losses 2/0/0
+Override              2.00 /     1.50 ms   wins/ties/losses 1/1/0
+Other wall time    4251.65 /  2269.94 ms   wins/ties/losses 2/0/0

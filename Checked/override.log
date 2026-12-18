@@ -1,0 +1,14 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+direct false 0 time: 6ms
+direct true 1 Check.lean:18:53: error: Tactic `decide` proved that the proposition
+  trojanFalse 42 = true
+is false
+time: 1ms
+cold false 0 time: 1ms
+cold true 1 Check.lean:18:50: error: Type mismatch
+  Eq.refl true
+has type
+  true = true
+but is expected to have type
+  trojanFalse 42 = true
+time: 1ms

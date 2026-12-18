@@ -1,0 +1,3 @@
+All seven generated proofs rechecked with every original definition and with executable generation enabled.
+Six independent examples replayed with matching types. All three incorrect array proofs failed.
+Seven renamed proofs with six changed workloads replayed with identical theorem types and per-goal axiom lists.
