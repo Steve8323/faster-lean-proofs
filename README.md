@@ -1,174 +1,79 @@
 # Faster Proofs in Lean 4
 
-**The complete build measured 3.79× faster, including project setup.** CRC-32 was the only standalone benchmark above 3×. The override went from 149.39 to 134.60 ms (1.11×) by skipping the tactic parser. With identical imports it measured 0.96× in a separate control. All seven statements and axiom lists match the full-source Lean 4.36.0 control.
+**The combined clean build measured 4.44× faster than direct Lean, including setup.** 2 of 7 standalone medians cleared 3×. All seven theorem statements and axiom dependencies matched full-source Lean 4.36.0. Both methods use the new startup code. There is no timing gate.
 
-[Article](https://stevehou.com/work/faster-lean-proofs) · [Timings](focus.csv) · [Source compiler](Checked/Focus/emit.py) · [Original goals](Checked/DirectSeven.lean) · [Generated proofs](generated/focus-cold.lean) · [Records](Checked/results/focus/confirmed.json)
+Compared with v0.3 on the same worker, v0.4 took less time on 7 of 7 standalone tasks by median. Lean took 150.08 ms to build the combined import header by default and 130.14 ms with the new library path list. That diagnostic excludes source generation and proofs.
 
-## Current results
+[Article](https://stevehou.com/work/faster-lean-proofs) · [All timings](start.csv) · [Runner](Checked/Start/benchmark.py) · [Compiler](Checked/Start/prepare.pl) · [Goals](Checked/DirectSeven.lean) · [Generated proof](generated/start-cold.lean) · [Records](Checked/results/start/study.json)
 
-Each standalone build starts with one theorem, the original four input files, no project outputs and a locally installed Lean. The combined build starts from the same files and all seven theorem statements. Times are medians of ten clean builds per method. The speedup divides direct by optimized. Wins count pairs where optimized took less time.
+## Clean builds
 
-| Task | Direct (ms) | Optimized (ms) | Speedup | Wins |
+Each row reports median elapsed milliseconds over ten builds per method. Speedup divides the direct median by the optimized median. Wins count pairs where the optimized version finished first by elapsed time. The last column divides the median optimized time for v0.3 by the corresponding time for v0.4. A ratio below one means the new method took longer.
+
+| Task | Direct | Optimized | Speedup | Wins | v0.3 optimized | v0.3 / v0.4 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CRC-32 | 4,023.82 | 437.04 | 9.207× | 10/10 | 473.79 | 1.084× |
+| SHA-256 | 2,985.99 | 954.82 | 3.127× | 10/10 | 1,084.44 | 1.136× |
+| Binary tree | 407.46 | 203.30 | 2.004× | 10/10 | 245.33 | 1.207× |
+| 64-bit adder | 586.84 | 256.90 | 2.284× | 10/10 | 360.78 | 1.404× |
+| Mersenne | 121.52 | 122.48 | 0.992× | 6/10 | 152.19 | 1.243× |
+| GCD | 111.64 | 105.40 | 1.059× | 9/10 | 127.25 | 1.207× |
+| Override | 82.93 | 73.73 | 1.125× | 10/10 | 98.64 | 1.338× |
+| Combined | 7,022.13 | 1,582.95 | 4.436× | 10/10 | 1,660.83 | 1.049× |
+
+On the first pair CRC-32 measured 10.05×, SHA-256 measured 2.76× and the combined build measured 4.72×. CRC-32 cleared 3× in all ten pairs. SHA-256 cleared it in six, so its 3× result is sensitive to variation. The combined build passed 3× in 10 of 10 pairs. The lowest ratio was 4.028×. It pays for startup and imports once. The Mersenne task produces identical Lean source in all three methods, so the direct comparison there measures timing noise. The two GCD proofs use the same procedure with different numeral annotations. The override keeps its executable replacement. A reflexivity proof needs only the prelude while direct Lean uses the tactic parser. Both methods rejected the wrong override.
+
+## Lean startup
+
+For a normal public import, Lean's default resolver opens files for server and private declarations in case they will be needed later. The [compiler](Checked/Start/prepare.pl) supplies Lean's standard `--setup` option with paths to the public data and compiler files, leaving `import all` to the normal resolver. A [list of module names](Checked/Start/modules.txt) comes from Lean's own distribution. It contains no elaborated environment, project data, generated proof, result or timings. [Regenerate it](Checked/Start/index.py) from the distribution sources. The runner checks it before starting. Both methods construct the paths from the current imports in every timed build.
+
+The following diagnostic times stock Lean 4.36.0 compiling just each optimized header through module output, ten times per column. The first column uses v0.3 imports. Default and mapped use identical v0.4 imports. The map is already written for this diagnostic. Creating it is included in the main table above. A negative saving means the mapped version took longer.
+
+| Task | Previous (ms) | Default (ms) | Mapped (ms) | Saved (ms) |
 | --- | ---: | ---: | ---: | ---: |
-| CRC-32 | 5,065.39 | 682.98 | 7.417× | 10/10 |
-| SHA-256 | 3,454.05 | 1,468.96 | 2.351× | 10/10 |
-| Binary tree | 626.35 | 370.05 | 1.693× | 10/10 |
-| 64-bit adder | 833.95 | 506.96 | 1.645× | 10/10 |
-| Mersenne | 200.32 | 197.41 | 1.015× | 5/10 |
-| GCD | 188.93 | 179.97 | 1.050× | 9/10 |
-| Override | 149.39 | 134.60 | 1.110× | 10/10 |
-| All seven together | 9,843.94 | 2,594.84 | 3.794× | 10/10 |
+| CRC-32 | 155.36 | 145.07 | 131.60 | +13.48 |
+| SHA-256 | 144.57 | 140.99 | 128.30 | +12.68 |
+| Binary tree | 70.39 | 67.41 | 69.37 | -1.96 |
+| 64-bit adder | 126.68 | 100.17 | 91.33 | +8.84 |
+| Mersenne | 60.02 | 59.89 | 60.68 | -0.78 |
+| GCD | 68.85 | 65.34 | 67.17 | -1.83 |
+| Override | 55.79 | 54.02 | 56.15 | -2.13 |
+| Combined | 144.34 | 150.08 | 130.14 | +19.94 |
 
-All ten combined pairs cleared 3×. The combined measurement pays for startup and imports once. The Mersenne goal generates identical Lean code in both methods, so its timing variation does not demonstrate a proof optimization.
+A bare module without imports or proofs took 52.83 ms at the median on this worker. For comparison, the whole optimized build would need to fit within 27.64 ms for the override, 37.21 ms for GCD and 40.51 ms for Mersenne to reach 3×. This diagnostic depends on the machine, toolchain and launch method.
 
-### What changed
+## What changed
 
-Both arms remove unused declarations and narrow imports by the features in the remaining source. The same input definition slice goes to the same unmodified Lean kernel. The [tree proof](Checked/Focus/Law.txt) proves insertion bounds, ordering and absence together by structural recursion. [Byte reads](Checked/Focus/ColdBytes.lean) use existing optional-access lemmas. No generated helper is prechecked or cached. Selection uses source syntax and never reads timing data.
+A Perl program now performs dependency slicing and proof generation. The tree law moves intermediate lemmas inside one proof. The adder proof connects the original function to a carry lemma at its declared width. The byte-loop rule combines array and counter simplifications and proves a reusable conversion for word rotations. I discarded an experimental launcher that failed to compile all the tasks. The release uses the official Lean executable.
 
-For a small class of Boolean equalities, both methods spell out the operators. The direct proof uses `by decide +kernel`, which requires the tactic parser. A reflexivity proof needs only `Init.Prelude`. The executable override is retained. Both methods rejected its false answer. The separate override control ran all six method orders six times. Direct took 155.77 ms, the minimal import version 144.67 ms and the same reflexivity proof importing the direct tactic module 161.88 ms. The equal-import ratio was 0.962×, compared with 1.077× for the minimal import version.
+One exploratory configuration removed `Init.Simproc` from unsigned-word inputs. This changed the direct proofs' axiom lists on CRC-32 and SHA-256. I stopped that comparison and restored the original imports for these inputs on both sides. The released runs retain identical axiom lists. The bit-vector-only import set omits that module.
 
-### Can the smallest builds reach 3×?
+## Method and limitations
 
-The first empty-module diagnostic used a polling wait that could add delay. The CSV preserves those ten values, labeled separately. All benchmark builds captured output and used the same timer in both arms. To compare startup fairly, I repeated the three small direct builds and two probes on [a separate worker](Checked/results/focus/startup.json) using this [same timing method](Checked/Diagnostics/startup.py) for all five. These measurements do not enter the table above.
+A single Linux x86-64 worker with one CPU and 6 GiB of memory ran Lean with one thread and one import worker. Each timed build starts with four original input files, the requested goals, an installed toolchain and an empty output directory. Measurement begins before launching the source pass and ends when Lean exits with the proof source, .olean files and IR on disk. The time includes reading, slicing, generating the paths and helper proofs, Lean startup, imports, elaboration and kernel checking. It excludes software installation, staging inputs, creating the empty directory and independent audits. No resident prover, project artifacts or import snapshots are reused. The OS file cache was left alone.
 
-A fresh Lean process compiling an empty module took 62.18 ms, or 66.37 ms with just `Init.Prelude`. Neither probe includes the Python pass. The direct medians for override, GCD and Mersenne were 146.42, 189.14 and 202.20 ms. To hit 3×, their entire builds would have to fit into 48.81, 63.05 and 67.40 ms respectively. These costs depend on the machine and how Lean starts.
+The standalone order rotates. Within each task direct and optimized each go first five times relative to each other. The runner also executes the archived v0.3 optimized compiler before five pairs and after five pairs. Combined builds follow. The CSV contains all 240 project builds, 240 header measurements and 10 empty-module runs. The header tests run after the project builds. No measurements from the completed experiment were discarded.
 
-### Measurement and checks
+The first module for each task and method went through `leanchecker`, compiled statement comparison and axiom checks. The combined proof also ran against the unpruned original definitions. Additional controls change the workloads, rename operations, check new inputs and reject both false override proofs. The same three standard axioms appear in CRC-32, SHA-256 and the adder. The other four use none.
 
-One Linux x86-64 CPU worker used 6 GiB of memory, a local installation of Lean 4.36.0, one Lean thread and one import worker. Both methods use the same Python and Lean options. The clock starts before launching the Python source compiler and stops after Lean exits with compiled output. This includes reading and slicing the source, startup, imports, elaboration, every helper proof, kernel checking and writing the module. It excludes installing Lean, preparing inputs and empty directories, and separate audits. No project products were reused. The OS cache was left alone. Per-command instrumentation was removed on both sides.
-
-The [runner](Checked/Focus/run.py) rotates standalone task order and alternates direct and optimized order within each task. Each method goes first five times. Combined builds follow the standalone series. No timed rows were discarded. The CSV contains 140 standalone, 20 combined, 108 additional override-control and 10 empty-module measurements. The main table uses only the 140 and 20. The earlier measurements below used other workers and a previous version of this source compiler. Compare the two methods within each experiment.
-
-All builds pass through Lean's kernel. For each task and method, the first module also went through `leanchecker`, compiled statement comparison and an axiom audit. The [controls](Checked/Focus/controls.py) replay the optimized proof against the unpruned executable source, change names and workloads, test new arithmetic inputs and reject wrong override claims. The project is a prototype for trusted, self-contained inputs in a limited Lean dialect. New syntax may fail, and there is no speed guarantee for arbitrary proofs.
+This is a source transformer for trusted, self-contained Lean files. It handles a restricted dialect with flat declarations, explicit dependencies and closed queries with literal operands. It selects rules by syntax. It cannot guarantee name resolution or source equivalence on arbitrary Lean programs. Always check new applications against the original source. This is a benchmark of verification cost. It does not measure automated proof search.
 
 ## Reproduce this version
 
-From the repository root run `python3 -B verify.py` with Python 3.10 or later. This verifies hashes, generated proofs, audit records and timings offline. With the official Linux release of Lean 4.36.0 and `leanchecker` on PATH, use fresh output names for the following commands.
+Use Python 3.10 or later and standard Perl 5.36 on Linux (the offline checks also run on macOS with Perl 5.34). From the repository root, `python3 -B verify.py` checks hashes and regenerates the proof sources, path lists and tables offline. The verifier checks recorded audits. To perform new Lean checks, install the official Linux Lean 4.36.0 release with `leanchecker` and run the following commands with fresh output paths.
 
 ```sh
 cd Checked
 export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
-sh Focus/build.sh fresh-direct direct
-sh Focus/build.sh fresh-optimized cold
+sh Start/build.sh fresh-direct direct
+sh Start/build.sh fresh-optimized cold
 python3 -B Margin/audit.py fresh-direct fresh-optimized
 cmp fresh-direct/audit.json fresh-optimized/audit.json
-python3 -B Focus/run.py --pairs 10 new-focus.json
-python3 -B Focus/verify.py new-focus.json
-python3 -B Diagnostics/startup.py new-startup.json
-python3 -B Diagnostics/startup.py new-startup.json new-focus.json
+python3 -B Start/benchmark.py --pairs 10 new-start.json
+python3 -B Start/verify.py new-start.json
 ```
 
-## Previous version (v0.2.0)
-
-The following results and instructions refer to the earlier compiler and saved data.
-
-**A clean build of seven computational proofs fell from 8.893 s to 2.377 s.** The compiler changes the proofs that Lean receives. The unmodified Lean 4.36.0 kernel checks them with the same theorem statements and axiom dependencies as the direct version.
-
-[Read the illustrated article](https://stevehou.com/work/faster-lean-proofs) · [See the seven goals](Checked/DirectSeven.lean) · [Inspect the optimized proof](generated/cold.lean) · [Download the timing data](builds.csv)
-
-### Verify the release
-
-Run this from the repository root with Python 3.10 or later. No additional packages, network access or Lean installation are needed for this step.
-
-```sh
-python3 -B verify.py
-```
-
-This checks the release hashes, regenerates the proof source, compares both sets of saved theorem types and axiom lists, and verifies the replay logs. It reconstructs all 40 combined builds and all 140 standalone builds from the recorded runs and tests that the verifier rejects 32 damaged copies. These checks establish internal consistency of the saved records. To run Lean yourself, follow the next section.
-
-### Build and check the proofs
-
-Use a Unix shell with [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) and its `leanchecker` on your path. If you use Elan, the export keeps the pinned version active when scripts enter temporary directories. Each build needs a fresh directory name.
-
-```sh
-cd Checked
-export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
-lean --version
-sh Margin/seven.sh direct-build direct
-sh Margin/seven.sh optimized-build cold
-python3 -B Margin/audit.py direct-build optimized-build
-cmp direct-build/audit.json optimized-build/audit.json
-python3 -B override_test.py
-python3 -B Margin/test_transfer.py
-```
-
-Each directory contains the exact source in `Proof.lean` and a compiled module. The audit asks Lean to report each theorem type and its axioms and uses `leanchecker` to replay the module. The comparison should print nothing and exit successfully. The [override control](Checked/override_test.py) gives a function a deliberately incorrect executable implementation. Both methods must prove its logical answer and reject the executable answer. [Recorded output](Checked/override.log) comes from a separate Apple silicon correctness test. The final script checks a separate array and formatting example and rejects an incorrect character.
-
-### Combined builds
-
-Each row summarizes ten pairs on a single CPU Linux worker with 6 GiB of memory. The speedup divides the median direct time by the median optimized time. Order alternates, beginning with the optimized build. No pairs were dropped.
-
-| Environment | Direct | Optimized | Speedup | Pairs ≥ 3× |
-| --- | ---: | ---: | ---: | ---: |
-| [Local Lean installation](Checked/results/margin/installed/suite.json) | 8.893 s | 2.377 s | 3.74× | 10/10 |
-| [Lean from container image](Checked/results/margin/suite.json) | 9.669 s | 2.605 s | 3.71× | 9/10 |
-
-The first pair on the image measured 2.9982×. The two workers differ in more than how Lean was installed. The measurement includes source generation, Lean startup, imports, definitions, helper proofs, kernel checking and file output. It excludes staging, directory creation, installation of Lean itself and independent audits. The OS file cache was left alone. Charging the measured 16.780 s Lean installation to each first build on the first worker would reduce that pair to 1.35×.
-
-### Standalone builds
-
-Each of these [140 builds](standalone.csv) compiled just one measured theorem in a fresh directory. The [runner](Checked/Margin/single_builds.py) selected one original query and passed the same four input files and imports to both methods. The source pass selected dependencies and generated any helper proofs inside the timer. No project output was reused. Timing began at Python process launch and ended when Lean exited with the compiled module on disk. Installing Lean, staging inputs, creating directories and independent audits are outside the timer.
-
-A separate Linux worker used one CPU, 6 GiB of memory, one Lean thread and a local installation of Lean 4.36.0. Task order rotated, and each method ran first in five of the ten pairs for each task. All pairs count. Times below are medians in milliseconds. The ratio divides direct by optimized, and wins count pairs where the optimized build finished sooner.
-
-| Task | Direct (ms) | Optimized (ms) | Speedup | Wins |
-| --- | ---: | ---: | ---: | ---: |
-| CRC-32 | 4,245.22 | 572.59 | 7.414× | 10/10 |
-| SHA-256 | 3,094.49 | 1,257.41 | 2.461× | 10/10 |
-| 64-bit adder | 796.93 | 442.02 | 1.803× | 10/10 |
-| Binary tree | 598.45 | 393.17 | 1.522× | 10/10 |
-| GCD | 253.93 | 239.68 | 1.059× | 6/10 |
-| Mersenne | 275.65 | 270.38 | 1.019× | 6/10 |
-| Override | 221.81 | 228.21 | 0.972× | 4/10 |
-
-The tree build checks a proof for any insertion count, then applies it to 300 insertions. The 1 ms command reported in the combined build measured only the application. Every standalone build pays its own startup and proof costs, so adding the rows together would describe a different workload from the combined build.
-
-The [records](Checked/results/margin/standalone.json) include each generated module, source hashes, process logs, timings, output sizes and audit results. For each task and method, the first compiled module was independently replayed with `leanchecker`. The [offline checks](Checked/Margin/check_single_builds.py) compare the compiled theorem types and axiom lists with the full-source control. Every build ran Lean's kernel.
-
-Repeat from `Checked` on Linux using the pinned toolchain and an unused filename.
-
-```sh
-python3 -B Margin/single_builds.py --pairs 10 new-standalone.json
-python3 -B Margin/check_single_builds.py new-standalone.json
-```
-
-### Final commands inside the combined build
-
-| Goal | Direct command | Optimized command | Axioms in both |
-| --- | ---: | ---: | --- |
-| CRC-32 | 4,374.5 ms | 241 ms | Three |
-| SHA-256 | 2,934.5 ms | 268.5 ms | Three |
-| Binary search tree | 359 ms | 1 ms | None |
-| 64-bit adder | 602.5 ms | 63 ms | Three |
-| Mersenne identities | 30 ms | 29 ms | None |
-| GCD | 19.5 ms | 5 ms | None |
-| Implementation override | 1 ms | 1 ms | None |
-
-These command medians come from the local installation. They exclude shared helper proofs paid for by the full build. The timer reports integer milliseconds. The last two columns of [the paired comparison](Checked/results/margin/comparison.txt) also cover the image. The Mersenne and override commands sometimes slowed down. The three standard axioms are `propext`, `Classical.choice` and `Quot.sound`.
-
-### What changed
-
-The [compiler](Checked/Margin/bundle.py) selects rules by the shape of the source. It never times candidates to choose a proof. Compare [direct](generated/direct.lean) with [optimized](generated/cold.lean). Both use matched imports and a proof-only subset of the same input definitions. The separate [full-source control](generated/stock.lean) keeps the original executable definitions and is outside the headline ratios.
-
-- [Word arithmetic](Checked/Margin/ColdWords.lean) lets Lean compute an indexed table entry directly and preserves 32-bit wraparound.
-- [Array updates](Checked/Margin/ColdBytes.lean) encode words as fields of a natural number. A checked rule explains how reads change after a write, including when the write depends on earlier reads.
-- [Tree induction](Checked/Margin/Law.txt) proves ordering, membership and the absence of an out-of-range key together. The timed theorem applies the resulting lemma to 300 insertions.
-- [Carry propagation](Checked/Margin/Circuit.lean) supplies the adder rules.
-
-This prototype accepts trusted, self-contained sources in a limited syntax. Check the output against the original statement, especially on new inputs. CRC-32 and SHA-256 check specific messages. The three modular identities alone do not prove primality. The seven benchmarks establish no speed guarantee for other Lean programs or AI proof search.
-
-### Repeat the full experiment
-
-From `Checked` on Linux, use the same toolchain as above. The first command runs ten alternating pairs, the full-source controls, an independent replay against all original definitions, changed workloads and extra examples. The last two commands repeat the isolated override comparison with three import and proof configurations. Choose fresh output names.
-
-```sh
-python3 -B Margin/retest.py --pairs 10 --extras new-suite.json
-python3 -B Margin/check.py new-suite.json
-python3 -B Margin/retest.py --comparison new-control.json
-python3 -B Margin/check_override.py new-control.json
-```
-
-[Recorded checks](Checked/results/margin) include the two environments, additional examples, modified inputs, source manifests and replay results. The local installation is under `installed/`. The parent directory holds the image runs. In each `modal.json`, only measurement logs and the source digest are retained. The three [TinyVM benchmark files](TinyVM/source/TinyVM) supply the input programs. This release uses no TinyVM runtime, native proof certificate or additional axiom.
+[Previous v0.3.0 documentation and measurements](https://github.com/Steve8323/faster-lean-proofs/tree/v0.3.0) · [v0.2.0](https://github.com/Steve8323/faster-lean-proofs/tree/v0.2.0)
 
 ## License
 

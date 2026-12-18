@@ -1,0 +1,8 @@
+namespace Checked.Tuple$n
+noncomputable def encode (s : $t) : $u := $encode
+noncomputable def decode (s : $u) : $t := $decode
+theorem lower {β : Type} (xs : List β) (f : ($t) → β → ($t)) (z : $t) :
+    xs.foldl f z = decode (xs.foldl (fun s i => encode (f (decode s) i)) (encode z)) := by
+  have hinv (x : $t) : decode (encode x) = x := by simp only [encode, decode, UInt32.ofNat_toNat]
+  exact (hinv _).symm.trans (congrArg decode (List.foldl_hom encode (fun x y => by simp only [hinv])).symm)
+end Checked.Tuple$n

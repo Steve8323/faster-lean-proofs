@@ -1,0 +1,24 @@
+namespace $key
+theorem pushMap (xs : List Nat) (f : Nat → Char) (s : String) :
+    xs.foldl (fun t i => t.push (f i)) s = s ++ String.ofList (xs.map f) := by
+  induction xs generalizing s with
+  | nil => simp
+  | cons x xs ih => rw [List.foldl_cons, ih, List.map_cons, String.ofList_cons, ← String.append_assoc, String.append_singleton]
+theorem listEq (a b : List Char) : (String.ofList a == String.ofList b) = (a == b) := by
+  exact Bool.eq_iff_iff.mpr (beq_iff_eq.trans (String.ofList_inj.trans beq_iff_eq.symm))
+theorem charList (a : Array Char) (i : Nat) : a[i]! = a.toList[i]! := by
+  exact Array.getElem!_toList.symm
+
+$ls
+noncomputable def formatted (x : $typ) : {l : List Char // $op x = String.ofList l} := by
+  refine' ⟨_, _⟩
+  rotate_left
+  simp -implicitDefEqProofs -failIfUnchanged only [$formatters, pushMap,
+    String.empty_append, ← String.ofList_append, charList, loop, pure_bind, Id.run_pure, Nat.sub_zero]
+  rfl
+theorem fmt (x : $typ) : $op x = String.ofList (formatted x).val := (formatted x).property
+noncomputable def fmtEq (x : $typ) (l : List Char) : Bool := (formatted x).val == l
+theorem fmtEqDef (x : $typ) (l : List Char) : ($op x == String.ofList l) = fmtEq x l := by
+  rw [fmt, listEq]
+  rfl
+end $key

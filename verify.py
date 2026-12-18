@@ -24,7 +24,7 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
+    assert {"start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
             "Checked/Margin/single_builds.py", "Checked/Margin/check_single_builds.py",
             "Checked/results/margin/standalone.json"} <= seen
     print(f"Verified {len(seen)} file hashes.", flush=True)
@@ -89,7 +89,7 @@ def main():
         subprocess.run([sys.executable, "-B", f"Margin/{script}.py"], cwd=CHECKED, check=True)
     check_tables()
     check_standalone()
-    print("Current release (v0.3.0)", flush=True)
+    print("Previous release (v0.3.0)", flush=True)
     subprocess.run([sys.executable, "-B", "Focus/verify.py", "results/focus/confirmed.json",
                     "../focus.csv"], cwd=CHECKED, check=True)
     print("Separate startup diagnostic", flush=True)
@@ -99,6 +99,13 @@ def main():
     assert current["n"] == 10
     for arm in ("direct", "cold"):
         assert (ROOT / "generated" / f"focus-{arm}.lean").read_text() == current["code"]["Combined"][arm]
+    print("Current release (v0.4.0)", flush=True)
+    subprocess.run([sys.executable, "-B", "Start/verify.py", "results/start/study.json",
+                    "../start.csv"], cwd=CHECKED, check=True)
+    study = json.loads((CHECKED / "results/start/study.json").read_text())
+    assert study["n"] == 10
+    for arm in ("direct", "cold"):
+        assert (ROOT / "generated" / f"start-{arm}.lean").read_text() == study["code"]["Combined"][arm]
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

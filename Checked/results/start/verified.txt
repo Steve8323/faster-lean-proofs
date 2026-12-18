@@ -1,0 +1,23 @@
+Verified source generation, module paths, all measurements, recorded statement types, axioms and replays.
+Original definitions, changed inputs, new arithmetic and negative controls passed.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) model name	: unknown
+End-to-end medians (ms), ratio of medians, wins and minimum paired ratio
+Task               Direct   Optimized    Prior    Direct/new  Prior/new  Wins   Minimum
+CRC-32            4023.825    437.040   473.789     9.2070x    1.0841x  10    8.9559x
+SHA-256           2985.989    954.824  1084.437     3.1273x    1.1357x  10    2.6307x
+Tree               407.460    203.303   245.329     2.0042x    1.2067x  10    1.7609x
+Adder              586.840    256.898   360.781     2.2843x    1.4044x  10    2.1856x
+Mersenne           121.523    122.483   152.188     0.9922x    1.2425x   6    0.9147x
+GCD                111.635    105.404   127.253     1.0591x    1.2073x   9    0.9905x
+Override            82.929     73.730    98.640     1.1248x    1.3379x  10    1.0227x
+Combined          7022.127   1582.952  1660.829     4.4361x    1.0492x  10    4.0277x
+Lean startup with just the import header (ms), previous / new plain / new mapped
+CRC-32           155.365   145.074   131.596
+SHA-256          144.568   140.988   128.304
+Tree              70.391    67.413    69.374
+Adder            126.676   100.174    91.334
+Mersenne          60.022    59.893    60.675
+GCD               68.852    65.342    67.175
+Override          55.787    54.021    56.147
+Combined         144.340   150.085   130.144
+Empty module (ms) 52.8334125

@@ -1,0 +1,7 @@
+namespace $ns
+noncomputable def lowered $guard : { t : $typ // $fn $arg = t } := by
+    refine' ⟨_, _⟩
+    rotate_left
+    $small
+theorem translated $guard : $fn $arg = (lowered $arg h).val := (lowered $arg h).property
+end $ns
