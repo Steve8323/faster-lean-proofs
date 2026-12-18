@@ -24,7 +24,7 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
+    assert {"repeatability.csv", "Checked/results/scalar/variation.json", "scalar.csv", "Checked/results/scalar/trial.json", "Checked/results/scalar/check.json", "launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
             "Checked/Margin/single_builds.py", "Checked/Margin/check_single_builds.py",
             "Checked/results/margin/standalone.json"} <= seen
     print(f"Verified {len(seen)} file hashes.", flush=True)
@@ -106,7 +106,7 @@ def main():
     assert study["n"] == 10
     for arm in ("direct", "cold"):
         assert (ROOT / "generated" / f"start-{arm}.lean").read_text() == study["code"]["Combined"][arm]
-    print("Current release (v0.5.0)", flush=True)
+    print("Previous release (v0.5.0)", flush=True)
     subprocess.run([sys.executable, "-B", "Launcher/audit_release.py", "results/launch/trial.json",
                     "../launcher.csv"], cwd=CHECKED, check=True)
     trial = json.loads((CHECKED / "results/launch/trial.json").read_text())
@@ -122,6 +122,29 @@ def main():
         else:
             assert crash["Grind"][task][0] == 1 and "Tactic.rwa" in crash["Grind"][task][2]
     print("Historical crash comparison matches the recorded failure sequence.")
+    print("Current release (v0.6.0)", flush=True)
+    subprocess.run([sys.executable, "-B", "Scalar/test_rules.py"], cwd=CHECKED, check=True)
+    subprocess.run([sys.executable, "-B", "Scalar/audit_release.py", "results/scalar/trial.json",
+                    "../scalar.csv"], cwd=CHECKED, check=True)
+    scalar = json.loads((CHECKED / "results/scalar/trial.json").read_text())
+    assert scalar["n"] == 10
+    for arm in ("direct", "optimized"):
+        assert (ROOT / "generated" / f"scalar-{arm}.lean").read_text() == scalar["code"]["Combined"][arm]
+    for task in scalar["code"]:
+        assert trial["code"][task]["direct"] == scalar["code"][task]["direct"]
+    print("Every direct source agrees with the previous release.")
+    subprocess.run([sys.executable, "-B", "Scalar/variation.py", "results/scalar/variation.json",
+                    "results/scalar/trial.json"], cwd=CHECKED, check=True)
+    variation = json.loads((CHECKED / "results/scalar/variation.json").read_text())
+    with (ROOT / "repeatability.csv").open(newline="") as f:
+        rows = list(csv.reader(f))
+    expected = [["order", "task", "launcher", "group", "method", "wall_ns", "cpu_us",
+                 "voluntary_switches", "involuntary_switches"]]
+    for j, row in enumerate(variation["rows"]):
+        expected.append(list(map(str, [j + 1, row["task"], row["launcher"], row["index"] + 1,
+                          row["method"], row["ns"], row["cpu_us"], row["voluntary"], row["involuntary"]])))
+    assert rows == expected
+    print("All 432 repeatability records match the CSV.")
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

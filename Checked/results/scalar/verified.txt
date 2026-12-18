@@ -1,0 +1,35 @@
+Open recursion checks, independent sum, changed arithmetic and false answers verified.
+Verified generated source, setup files, build order, module outputs and recorded stock replays.
+Original types and axioms, changed inputs, datatype, arithmetic and rejection controls passed.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) model name	: unknown
+Launcher compile and link 4129.444 ms
+Task       First direct/opt ms   First    Median   Over 3x   Stock first  With tool*  Defs ms
+CRC-32      5074.714   585.465   8.668x    8.431x   10/10      8.342x       1.008x    203.138
+SHA-256     3509.308  1339.700   2.619x    2.559x    0/10      2.420x       0.595x    288.593
+Tree         502.955   255.466   1.969x    1.988x    0/10      1.973x       0.117x    147.867
+Adder        684.903   347.841   1.969x    2.055x    0/10      2.051x       0.149x    151.233
+Mersenne     159.685   131.413   1.215x    1.188x    0/10      1.213x       0.036x     91.694
+GCD          132.083   123.438   1.070x    1.134x    0/10      1.184x       0.032x     98.432
+Override     101.608    87.107   1.166x    1.112x    0/10      1.182x       0.025x     71.730
+Combined    9141.677  2134.869   4.282x    4.170x   10/10      4.421x       1.435x    479.864
+* Stock direct / (custom launcher compilation and link + first optimized project build)
+Pair counts and worst direct / optimized, first included. No observations trimmed.
+CRC-32 custom 10/10 faster, min 7.1462x, median times 8.4305x stock 10/10 faster, min 7.7175x, median times 7.9428x
+SHA-256 custom 10/10 faster, min 2.3807x, median times 2.5585x stock 10/10 faster, min 2.4138x, median times 2.4663x
+Tree custom 10/10 faster, min 1.8451x, median times 1.9884x stock 10/10 faster, min 1.7660x, median times 1.9736x
+Adder custom 10/10 faster, min 1.9363x, median times 2.0550x stock 10/10 faster, min 1.9831x, median times 2.1334x
+Mersenne custom 9/10 faster, min 0.9928x, median times 1.1882x stock 10/10 faster, min 1.0799x, median times 1.2213x
+GCD custom 10/10 faster, min 1.0484x, median times 1.1341x stock 10/10 faster, min 1.0756x, median times 1.1293x
+Override custom 10/10 faster, min 1.0617x, median times 1.1120x stock 8/10 faster, min 0.8491x, median times 1.0881x
+Combined custom 10/10 faster, min 4.0030x, median times 4.1696x stock 10/10 faster, min 4.0815x, median times 4.1696x
+Stock optimized / custom optimized, using medians with identical source
+CRC-32     1.0068x
+SHA-256    0.9820x
+Tree       0.9934x
+Adder      0.9645x
+Mersenne   0.9808x
+GCD        1.0020x
+Override   1.0254x
+Combined   0.9925x
+Empty module stock 59.787746 ms
+Empty module custom 61.060629500000005 ms
