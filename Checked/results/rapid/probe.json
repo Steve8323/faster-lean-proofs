@@ -1,0 +1,232 @@
+{
+  "Empty": {
+    "default": {
+      "ms": [
+        45.065308,
+        40.895827,
+        51.133763,
+        42.413864,
+        49.746292,
+        46.385677
+      ]
+    },
+    "thread": {
+      "ms": [
+        46.997896,
+        40.61094,
+        43.921086,
+        57.912874,
+        43.764633,
+        50.43147
+      ]
+    },
+    "alloc": {
+      "ms": [
+        45.841864,
+        46.367688,
+        51.106903,
+        44.749807,
+        51.285301,
+        42.838069
+      ]
+    },
+    "profile": "cumulative profiling times:\n\t.olean serialization 1.83ms\n\telaboration 0.0461ms\n\timport 1.03ms\n\tinitialization 40.5ms\n\tlinting 0.0747ms\n\tparsing 0.00198ms\n"
+  },
+  "Override": {
+    "default": {
+      "ms": [
+        57.950752,
+        55.039211,
+        57.084537,
+        56.187832,
+        48.441503,
+        55.550785
+      ]
+    },
+    "thread": {
+      "ms": [
+        49.295993,
+        61.61216,
+        57.523566,
+        50.43543,
+        55.930166,
+        47.476544
+      ]
+    },
+    "alloc": {
+      "ms": [
+        57.24041,
+        51.133192,
+        46.863642,
+        56.486349,
+        46.797132,
+        55.219624
+      ]
+    }
+  },
+  "GCD": {
+    "base": {
+      "ms": [
+        79.292222,
+        77.048138
+      ]
+    },
+    "lean_opts": {
+      "ms": [
+        82.003581,
+        69.868663
+      ]
+    },
+    "profile": "cumulative profiling times:\n\t.olean serialization 2.32ms\n\tattribute application 0.0129ms\n\tblocked (unaccounted) 1.35ms\n\tcongr simp thm 0.97ms\n\telaboration 3.45ms\n\tfix level params 0.0104ms\n\timport 16.2ms\n\tinitialization 28.5ms\n\tinstantiate metavars 0.0157ms\n\tinterpretation 1.6ms\n\tlet-to-have transformation 0.0209ms\n\tlinting 0.467ms\n\tparsing 0.547ms\n\tprocess pre-definitions 2.62ms\n\tshare common exprs 0.0541ms\n\tsimp 1.86ms\n\ttactic execution 0.812ms\n\ttype checking 1.9ms\n\ttypeclass inference 2.01ms\n"
+  },
+  "Mersenne": {
+    "base": {
+      "ms": [
+        82.618683,
+        91.689371
+      ]
+    },
+    "lean_opts": {
+      "ms": [
+        82.06576,
+        77.55765
+      ]
+    },
+    "tight": {
+      "ms": [
+        78.328904,
+        107.158308
+      ]
+    },
+    "profile": "cumulative profiling times:\n\t.olean serialization 1.92ms\n\tattribute application 0.0369ms\n\telaboration 6.52ms\n\tfix level params 0.0194ms\n\timport 8.18ms\n\tinitialization 34.9ms\n\tinstantiate metavars 0.0128ms\n\tinterpretation 1.36ms\n\tlet-to-have transformation 0.175ms\n\tlinting 0.687ms\n\tparsing 1.32ms\n\tprocess pre-definitions 0.62ms\n\tshare common exprs 0.0935ms\n\ttactic execution 0.325ms\n\ttype checking 14.9ms\n\ttypeclass inference 2.21ms\n"
+  },
+  "Tree": {
+    "base": {
+      "ms": [
+        184.723102,
+        177.401791
+      ]
+    },
+    "lean_opts": {
+      "ms": [
+        177.623649,
+        196.047425
+      ]
+    },
+    "gen": {
+      "ms": [
+        184.46864,
+        201.725519
+      ]
+    },
+    "nonpublic": {
+      "ms": [],
+      "error": "error 1 Proof.lean:11:14: error(lean.unknownIdentifier): Unknown identifier `Nat`\n\nNote: A public declaration `Nat` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:12:37: error(lean.unknownIdentifier): Unknown identifier `Nat`\n\nNote: A public declaration `Nat` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:18:34: error(lean.unknownIdentifi"
+    },
+    "profile": "cumulative profiling times:\n\t.olean serialization 5.04ms\n\tattribute application 0.0708ms\n\tcompilation (IR) 0.142ms\n\tcompilation (LCNF base) 0.659ms\n\tcompilation (LCNF impure) 0.474ms\n\tcompilation (LCNF mono) 0.64ms\n\tcongr simp thm 0.058ms\n\telaboration 78.6ms\n\tfix level params 0.14ms\n\timport 13.9ms\n\tinitialization 35.8ms\n\tinstantiate metavars 0.0626ms\n\tinterpretation 1.63ms\n\tlet-to-have transformation 0.183ms\n\tlinting 1.56ms\n\tparsing 5.45ms\n\tprocess pre-definitions 7.69ms\n\tshare common exprs 0.826ms\n\tsimp 0.235ms\n\ttype checking 8.93ms\n\ttypeclass inference 6.37ms\n"
+  },
+  "Adder": {
+    "base": {
+      "ms": [
+        265.962923,
+        251.863222
+      ]
+    },
+    "lean_opts": {
+      "ms": [
+        249.110318,
+        291.398136
+      ]
+    },
+    "gen": {
+      "ms": [
+        234.971761,
+        266.860774
+      ]
+    },
+    "nonpublic": {
+      "ms": [],
+      "error": "error 1 Proof.lean:18:41: error(lean.unknownIdentifier): Unknown identifier `BitVec`\n\nNote: A public declaration `BitVec` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:33:46: error(lean.unknownIdentifier): Unknown identifier `Nat`\n\nNote: A public declaration `Nat` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:46:14: error(lean.unknownId"
+    },
+    "minimal": {
+      "ms": [],
+      "error": "error 1 Proof.lean:58:30: error: Function expected at\n  carry\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  (i + 1)\n\nHint: The identifier `carry` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean "
+    },
+    "profile": "cumulative profiling times:\n\t.olean serialization 4.57ms\n\tattribute application 0.0883ms\n\tblocked (unaccounted) 3.52ms\n\tcompilation (IR) 0.0599ms\n\tcompilation (LCNF base) 0.33ms\n\tcompilation (LCNF impure) 0.223ms\n\tcompilation (LCNF mono) 0.296ms\n\tcongr simp thm 1.97ms\n\tdo element elaborator 4.32ms\n\telaboration 25.7ms\n\tfix level params 0.292ms\n\timport 37.6ms\n\tinitialization 35.5ms\n\tinstantiate metavars 0.593ms\n\tinterpretation 1.98ms\n\tlet-to-have transformation 0.518ms\n\tlinting 1.82ms\n\tparsing 4.29ms\n\tprocess pre-definitions 3.07ms\n\tshare common exprs 1.75ms\n\tsimp 28.1ms\n\ttactic execution 47.5ms\n\ttype checking 10.7ms\n\ttypeclass inference 20.3ms\n"
+  },
+  "SHA-256": {
+    "base": {
+      "ms": [
+        929.919129,
+        988.105803
+      ]
+    },
+    "lean_opts": {
+      "ms": [
+        937.570467,
+        1132.024419
+      ]
+    },
+    "gen": {
+      "ms": [
+        939.711685,
+        987.073296
+      ]
+    },
+    "nonpublic": {
+      "ms": [],
+      "error": "error 1 Proof.lean:38:7: error(lean.unknownIdentifier): Unknown identifier `UInt64`\n\nNote: A public declaration `UInt64` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:50:46: error(lean.unknownIdentifier): Unknown identifier `String`\n\nNote: A public declaration `String` exists but is imported privately; consider adding `public import Init.Prelude`.\nProof.lean:52:36: error(lean.unkn"
+    },
+    "implicit": {
+      "ms": [
+        952.980909,
+        931.648748
+      ]
+    },
+    "const": {
+      "ms": [
+        917.659874,
+        912.385568
+      ]
+    },
+    "once": {
+      "ms": [],
+      "error": "timeout"
+    },
+    "noTuple": {
+      "ms": [
+        1044.377876,
+        1043.15521
+      ]
+    },
+    "noZeta": {
+      "ms": [],
+      "error": "error 1 Proof.lean:222:2: error: Tactic `rfl` failed: The left-hand side\n  (((have hex := #['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];\n        (have out := \"\";\n          do\n          let __s \u2190\n            forIn [:16] out fun i __s =>\n                have out := __s;\n                have nib := (x.w0 >>> ((15 - i) * 4).toUInt64 &&& 15).toNat;\n                have out := out.push hex.toLis"
+    },
+    "noIota": {
+      "ms": [
+        918.315934,
+        934.646489
+      ]
+    },
+    "noreduce": {
+      "ms": [
+        950.259555,
+        943.729637
+      ]
+    },
+    "noTupleSimp": {
+      "ms": [
+        1057.161623,
+        1034.920087
+      ]
+    },
+    "noFmt": {
+      "ms": [
+        1225.690555,
+        1246.502861
+      ]
+    },
+    "profile": "type checking took 176ms\ncumulative profiling times:\n\t.olean serialization 21.2ms\n\tattribute application 0.466ms\n\tblocked (unaccounted) 10.4ms\n\tcongr simp thm 5.98ms\n\tdo element elaborator 38.4ms\n\telaboration 153ms\n\tfix level params 1.55ms\n\timport 85ms\n\tinitialization 28.4ms\n\tinstantiate metavars 1.06ms\n\tinterpretation 1.83ms\n\tlet-to-have transformation 3.23ms\n\tlinting 4.96ms\n\tparsing 16ms\n\tprocess pre-definitions 21.2ms\n\tshare common exprs 6.77ms\n\tsimp 183ms\n\ttactic execution 80.7ms\n\ttype checking 220ms\n\ttypeclass inference 62.8ms\n"
+  }
+}

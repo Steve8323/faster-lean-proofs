@@ -1,0 +1,135 @@
+{
+  "width-8": {
+    "direct": {
+      "code_hash": "734f0ee590b2307edc587b9b3ecc0b0c47d13c05abe90d4a4cc363c55d48476a",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "optimized": {
+      "code_hash": "5befb64ce82ce224853b40fc1693b8755e48606ed422a13379bfe7fbc6eabc42",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    }
+  },
+  "width-13": {
+    "direct": {
+      "code_hash": "3c84d3bc8356f982ca40e2abc848f460fa330dc0f2288b5c4843858e4c93cabf",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "optimized": {
+      "code_hash": "58985a8bb33faeebaebbbad6442c9f9d336715e524e82d47629864cfa980893d",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    }
+  },
+  "width-32": {
+    "direct": {
+      "code_hash": "94bad886f6fa81f489c26b69219369b16fe8aabcc3151aee55b51eed958997af",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "optimized": {
+      "code_hash": "cddfe46b12a3e25d88f5a34200af2868b0d492ed0b77564c11724602d1e6126e",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    }
+  },
+  "wrong-carry": {
+    "direct": {
+      "code_hash": "550bf6cf3b3c650de5bf70cd870c315bd8e00635ce6b655c7eae1abc59677d9a",
+      "rc": 1,
+      "log": "Proof.lean:39:46: error: Tactic `decide` failed to reduce\n  @decide (compareWords 11 = true) (instDecidableEqBool (compareWords 11) true)\nto `true` or `false`.\n\nReduction got stuck at\n  match\n    (forIn [:11] (none, 1#13, 1#13) fun x __s =>\n        have __s := __s.snd;\n        have x := __s.fst;\n        have y := __s.snd;\n        if (combine x y != x + y) = true then pure (ForInStep.done (some false, x, y))\n        else\n          have x := x + 3#13;\n          have y := y ^^^ x;\n          pure (ForInStep.yield (none, x, y))).fst with\n  | some r => pure r\n  | none => pure true\n",
+      "audit": null
+    },
+    "optimized": {
+      "code_hash": "9fc53a8b104d86c11f8de788575ceab1ad1c1d922ba0f9a79ef131aa89b0a5e1",
+      "rc": 1,
+      "log": "Proof.lean:75:2: error: Type mismatch\n  Prefix.Summary.finish\n    (Prefix.Summary.double (Prefix.Summary.double (Prefix.Summary.double (Prefix.Summary.double (Prefix.start x y)))))\n    ?m.41\nhas type\n  x ^^^ y ^^^\n      (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1 |||\n              (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1) <<< (1 + 1) |||\n            (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& ((x ^^^ y) &&& (x ^^^ y) <<< 1) <<< (1 + 1) &&&\n              (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1 |||\n                  (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1) <<< (1 + 1)) <<<\n                (1 + 1 + (1 + 1)) |||\n          (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& ((x ^^^ y) &&& (x ^^^ y) <<< 1) <<< (1 + 1) &&&\n              ((x ^^^ y) &&& (x ^^^ y) <<< 1 &&& ((x ^^^ y) &&& (x ^^^ y) <<< 1) <<< (1 + 1)) <<< (1 + 1 + (1 + 1)) &&&\n            (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1 |||\n                  (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1) <<< (1 + 1) |||\n                (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& ((x ^^^ y) &&& (x ^^^ y) <<< 1) <<< (1 + 1) &&&\n                  (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1 |||\n                      (x ^^^ y) &&& (x ^^^ y) <<< 1 &&& (x &&& y ||| (x ^^^ y) &&& (x &&& y) <<< 1) <<< (1 + 1)) <<<\n                    (1 + 1 + (1 + 1))) <<<\n              (1 + 1 + (1 + 1) + (1 + 1 + (1 + 1)))) <<<\n        1 =\n    x + y\nbut is expected to have type\n  Sample.combine x y = x + y\n\nNote: The following definitions were not unfolded because their definition is not exposed:\n  Nat.lor \u21a6 19\n  Nat.xor \u21a6 6\n",
+      "audit": null
+    }
+  },
+  "counterexample": {
+    "direct": {
+      "code_hash": "b4f19f83beafcba1f2234d3fcd42d8aee303653b576c88a879e99f1795096376",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "result": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Sample.compareWords [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 11)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 11))))))\n  (Lean.Expr.const `Bool.false [])",
+          "counterexample": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])\n      (Lean.Expr.app\n        (Lean.Expr.const `BitVec [])\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 13)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13))))))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Sample.combine [])\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero])\n              (Lean.Expr.app\n                (Lean.Expr.const `BitVec [])\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                    (Lean.Expr.lit (Lean.Literal.natVal 13)))\n                  (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13))))))\n            (Lean.Expr.lit (Lean.Literal.natVal 1)))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.const `BitVec.instOfNat [])\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 13)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13)))))\n            (Lean.Expr.lit (Lean.Literal.natVal 1)))))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero])\n            (Lean.Expr.app\n              (Lean.Expr.const `BitVec [])\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 13)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13))))))\n          (Lean.Expr.lit (Lean.Literal.natVal 1)))\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.const `BitVec.instOfNat [])\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.lit (Lean.Literal.natVal 13)))\n              (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13)))))\n          (Lean.Expr.lit (Lean.Literal.natVal 1))))))\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero])\n        (Lean.Expr.app\n          (Lean.Expr.const `BitVec [])\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.lit (Lean.Literal.natVal 13)))\n            (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13))))))\n      (Lean.Expr.lit (Lean.Literal.natVal 4)))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `BitVec.instOfNat [])\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 13)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 13)))))\n      (Lean.Expr.lit (Lean.Literal.natVal 4))))"
+        },
+        "log": "'result' depends on axioms: [propext, Classical.choice, Quot.sound]\n'counterexample' depends on axioms: [propext, Quot.sound]\n",
+        "replay": "replaying Proof\n"
+      }
+    }
+  },
+  "different-tree": {
+    "direct": {
+      "code_hash": "2521e5132bfc689717bbdeeeb908deadcd3bb906741ddee8379722778ab4958a",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "Item2.measured": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `TinyVM.BroadAlg.checkBst300 []))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'Item2.measured' does not depend on any axioms\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "optimized": {
+      "code_hash": "8f7af2d7a331745bfc814102064f4c461a0f7eee2b179f63b8f8781a91e09523",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "Item2.measured": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `TinyVM.BroadAlg.checkBst300 []))\n  (Lean.Expr.const `Bool.true [])"
+        },
+        "log": "'Item2.measured' does not depend on any axioms\n",
+        "replay": "replaying Proof\n"
+      }
+    }
+  }
+}

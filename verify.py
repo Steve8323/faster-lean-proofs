@@ -24,7 +24,10 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"repeatability.csv", "Checked/results/scalar/variation.json", "scalar.csv", "Checked/results/scalar/trial.json", "Checked/results/scalar/check.json", "launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
+    assert {"Checked/Rapid/crosscheck.py", "Checked/results/rapid/crosscheck.json",
+            "rapid.csv", "Checked/results/rapid/confirm.json", "generated/rapid-optimized.lean",
+            "Checked/Rapid/verify_rapid.py", "Checked/Rapid/test_records.py", "Checked/Rapid/build.sh",
+            "repeatability.csv", "Checked/results/scalar/variation.json", "scalar.csv", "Checked/results/scalar/trial.json", "Checked/results/scalar/check.json", "launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
             "Checked/Margin/single_builds.py", "Checked/Margin/check_single_builds.py",
             "Checked/results/margin/standalone.json"} <= seen
     print(f"Verified {len(seen)} file hashes.", flush=True)
@@ -122,7 +125,7 @@ def main():
         else:
             assert crash["Grind"][task][0] == 1 and "Tactic.rwa" in crash["Grind"][task][2]
     print("Historical crash comparison matches the recorded failure sequence.")
-    print("Stock Lean by default (v0.6.1, measurements from v0.6.0)", flush=True)
+    print("Previous release (v0.6.1, measurements from v0.6.0)", flush=True)
     subprocess.run([sys.executable, "-B", "Scalar/test_rules.py"], cwd=CHECKED, check=True)
     subprocess.run([sys.executable, "-B", "Scalar/audit_release.py", "results/scalar/trial.json",
                     "../scalar.csv"], cwd=CHECKED, check=True)
@@ -145,6 +148,14 @@ def main():
                           row["method"], row["ns"], row["cpu_us"], row["voluntary"], row["involuntary"]])))
     assert rows == expected
     print("All 432 repeatability records match the CSV.")
+    print("Stock Lean with revised proof rules (v0.7.0)", flush=True)
+    subprocess.run([sys.executable, "-B", "Rapid/verify_rapid.py", "results/rapid/confirm.json",
+                    "../rapid.csv"], cwd=CHECKED, check=True)
+    subprocess.run([sys.executable, "-B", "Rapid/crosscheck.py", "results/rapid/crosscheck.json"],
+                   cwd=CHECKED, check=True)
+    rapid = json.loads((CHECKED / "results/rapid/confirm.json").read_text())
+    assert rapid["n"] == 10
+    assert (ROOT / "generated/rapid-optimized.lean").read_text() == rapid["code"]["Combined"]["optimized"]
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

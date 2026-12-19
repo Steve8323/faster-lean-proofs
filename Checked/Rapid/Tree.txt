@@ -1,0 +1,89 @@
+namespace $space
+theorem universal (n seed missing : Nat) (hmiss : $limit ≤ missing) :
+    (let (t, xs) := $builder n seed $tree.$leaf List.nil
+     $sorted ($order t List.nil) && List.all xs ($lookup t) && !($lookup t missing)) = true :=
+  have both {x y : Bool} (h : x = true) (g : y = true) : (x && y) = true :=
+    congr (congrArg Bool.and h) g
+
+  let Bound : $tree → Nat → Nat → Prop :=
+    $tree.rec (motive := fun _ => Nat → Nat → Prop) Nat.le
+      (fun k _ _ l r lo hi => ∀ q : Prop,
+        (Nat.le lo k → Nat.lt k hi → l lo k → r (Nat.succ k) hi → q) → q)
+  let Sorted (lo : Nat) (xs : List Nat) : Prop :=
+    $sorted xs = true ∧ ∀ x, Nat.lt x lo → $sorted (List.cons x xs) = true
+  let Stable (t : $tree) : Prop :=
+    ∀ lo hi, Bound t lo hi → ∀ q : Prop,
+      ((∀ y, Nat.le lo y → Nat.lt y hi → Bound ($insert t y) lo hi) →
+       (∀ acc, Sorted hi acc → Sorted lo ($order t acc)) →
+       (∀ x, Nat.le hi x → $lookup t x = false) → q) → q
+  have stable : ∀ t, Stable t :=
+    $tree.rec (motive := Stable)
+      (fun _ _ h _ use => use
+        (fun _ a b _ node => node a b a b)
+        (fun _ s => ⟨s.1, fun x lt => s.2 x (Nat.lt_of_lt_of_le lt h)⟩)
+        (fun _ _ => rfl))
+      (fun k l r il ir lo hi h q use =>
+        h q fun a b lb rb =>
+        il lo k lb q fun insL sortL _ =>
+        ir (Nat.succ k) hi rb q fun insR sortR missR =>
+        use
+          (fun y yl yr => iteInduction (motive := fun z => Bound z lo hi)
+            (fun lt _ node => node a b (insL y yl lt) rb)
+            (fun _ => iteInduction (motive := fun z => Bound z lo hi)
+              (fun gt _ node => node a b lb (insR y gt yr))
+              (fun _ => h)))
+          (fun acc s =>
+            have p := (sortR acc s).2 k (Nat.lt_succ_self k)
+            sortL (List.cons k ($order r acc)) ⟨p, fun _ lt => both (decide_eq_true lt) p⟩)
+          (fun x hx =>
+            have lt := Nat.lt_of_lt_of_le b hx
+            have ne : ¬Nat.beq x k = true := fun e => Nat.ne_of_gt lt (Nat.eq_of_beq_eq_true e)
+            Eq.trans (ite_eq_right ne) (Eq.trans (ite_eq_right (Nat.lt_asymm lt)) (missR x hx))))
+
+  have along {p : Prop} {d : Decidable p} {a b c e : Bool} (R : Bool → Bool → Prop)
+      (l : p → R a c) (r : ¬p → R b e) : R (@ite Bool p d a b) (@ite Bool p d c e) :=
+    @Decidable.falseTrueCases p (fun i => R (@ite Bool p i a b) (@ite Bool p i c e)) r l d
+  have add (t : $tree) (x y : Nat) :
+      x = y ∨ $lookup t x = true → $lookup ($insert t y) x = true :=
+    let R (a b : Bool) : Prop := x = y ∨ a = true → b = true
+    have same : Nat.beq x x = true :=
+      Nat.rec (motive := fun j => Nat.beq j j = true) rfl (fun _ h => h) x
+    have eqKey {k : Nat} (e : x = k) : Nat.beq x k = true :=
+      Eq.subst (motive := fun i => Nat.beq x i = true) e same
+    $tree.rec (motive := fun u => R ($lookup u x) ($lookup ($insert u y) x))
+      (fun h => ite_eq_left (eqKey (Or.resolve_right h (Bool.ne_true_of_eq_false rfl))))
+      (fun k l r ihl ihr =>
+        let old := $lookup ($tree.$node k l r) x
+        let Goal (z : $tree) := R old ($lookup z x)
+        have path (u v : $tree)
+            (le : Nat.lt x k → R ($lookup l x) ($lookup u x))
+            (ge : ¬Nat.lt x k → R ($lookup r x) ($lookup v x)) :
+            Goal ($tree.$node k u v) :=
+          along R (fun _ _ => rfl) (fun _ => along R le ge)
+        iteInduction (motive := Goal)
+          (fun hy => path _ r (fun _ => ihl)
+            (fun gt h => Or.resolve_left h (Nat.ne_of_gt (Nat.lt_of_lt_of_le hy (Nat.le_of_not_gt gt)))))
+          (fun ge => iteInduction (motive := Goal)
+            (fun hy => path l _ (fun lt h => Or.resolve_left h (Nat.ne_of_lt (Nat.lt_trans lt hy)))
+              (fun _ => ihr))
+            (fun le h => Or.elim h (fun e =>
+              ite_eq_left (eqKey (e.trans (Nat.le_antisymm (Nat.le_of_not_gt le) (Nat.le_of_not_gt ge))))) id))) t
+
+  Nat.rec (motive := fun fuel => ∀ (s : Nat) (t : $tree) (xs : List Nat),
+    Bound t 0 $limit →
+    (∀ f : Nat → Bool, (∀ x, $lookup t x = true → f x = true) → List.all xs f = true) →
+    (let (t', ys) := $builder fuel s t xs
+     $sorted ($order t' List.nil) && List.all ys ($lookup t') && !($lookup t' missing)) = true)
+    (fun _ t _ h m => stable t 0 $limit h _ fun _ sorted absent =>
+      have e : Sorted $limit List.nil := ⟨rfl, fun _ _ => rfl⟩
+      both (both (sorted List.nil e).1 (m _ (fun _ v => v))) (congrArg Bool.not (absent missing hmiss)))
+    (fun _ ih _ t _ h m => stable t 0 $limit h _ fun ins _ _ =>
+      ih _ _ _ (ins _ (Nat.zero_le _) (Nat.mod_lt _ (y := $limit) (of_decide_eq_true rfl)))
+        (fun f hf => List.all_cons.trans (both
+          (hf _ (add _ _ _ (Or.inl rfl)))
+          (m f (fun x e => hf x (add t x _ (Or.inr e)))))))
+    n seed $tree.$leaf List.nil (Nat.zero_le _) (fun _ _ => rfl)
+
+theorem allInserted (n : Nat) : $check n = true :=
+  universal n $seed $missing (of_decide_eq_true rfl)
+end $space
