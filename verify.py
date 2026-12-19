@@ -24,7 +24,10 @@ def check_manifest():
         seen.add(name)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == expected, f"SHA-256 mismatch for {name}"
-    assert {"Checked/Rapid/crosscheck.py", "Checked/results/rapid/crosscheck.json",
+    assert {"dawn.csv", "Checked/results/dawn/study.json", "Checked/results/dawn/pilot.json",
+            "Checked/Dawn/verify_study.py", "Checked/Dawn/build.sh", "Checked/Dawn/pipeline.pl",
+            "Checked/Dawn/verify_pilot.py", "Checked/Dawn/test_records.py", "Checked/Dawn/test_discovery.py",
+            "Checked/Rapid/crosscheck.py", "Checked/results/rapid/crosscheck.json",
             "rapid.csv", "Checked/results/rapid/confirm.json", "generated/rapid-optimized.lean",
             "Checked/Rapid/verify_rapid.py", "Checked/Rapid/test_records.py", "Checked/Rapid/build.sh",
             "repeatability.csv", "Checked/results/scalar/variation.json", "scalar.csv", "Checked/results/scalar/trial.json", "Checked/results/scalar/check.json", "launcher.csv", "Checked/results/launch/trial.json", "Checked/results/launch/crash.json", "start.csv", "Checked/results/start/study.json", "focus.csv", "Checked/results/focus/confirmed.json", "builds.csv", "standalone.csv", "verify.py", "Checked/Margin/bundle.py",
@@ -156,6 +159,15 @@ def main():
     rapid = json.loads((CHECKED / "results/rapid/confirm.json").read_text())
     assert rapid["n"] == 10
     assert (ROOT / "generated/rapid-optimized.lean").read_text() == rapid["code"]["Combined"]["optimized"]
+    print("Stock Lean startup and complete shell builds (v0.8.0)", flush=True)
+    subprocess.run([sys.executable, "-B", "Dawn/verify_pilot.py", "results/dawn/pilot.json"],
+                   cwd=CHECKED, check=True)
+    subprocess.run([sys.executable, "-B", "Dawn/verify_study.py", "results/dawn/study.json",
+                    "../dawn.csv"], cwd=CHECKED, check=True)
+    dawn = json.loads((CHECKED / "results/dawn/study.json").read_text())
+    assert dawn["n"] == 10
+    for arm in ("direct", "optimized"):
+        assert dawn["code"]["Combined"][arm] == rapid["code"]["Combined"][arm]
     print("Saved measurements and proof records verified. No new Lean process was run.")
 
 

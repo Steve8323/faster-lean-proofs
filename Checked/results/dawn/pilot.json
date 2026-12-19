@@ -1,0 +1,4101 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "cpu": "model name\t: unknown",
+  "affinity": 2,
+  "modes": {
+    "plain": {},
+    "main": {
+      "LEAN_MAIN_USE_THREAD": "0"
+    },
+    "allocator": {
+      "MIMALLOC_EAGER_COMMIT": "1",
+      "MIMALLOC_ARENA_EAGER_COMMIT": "1",
+      "MIMALLOC_PURGE_DELAY": "-1"
+    },
+    "thp": {
+      "MIMALLOC_ALLOW_THP": "1",
+      "MIMALLOC_ARENA_EAGER_COMMIT": "1",
+      "MIMALLOC_PURGE_DELAY": "-1",
+      "MIMALLOC_THP": "1"
+    },
+    "compact": {
+      "MIMALLOC_ALLOW_THP": "0",
+      "MIMALLOC_ARENA_EAGER_COMMIT": "0",
+      "MIMALLOC_EAGER_COMMIT": "0",
+      "MIMALLOC_PURGE_DELAY": "-1"
+    },
+    "bind": {
+      "LD_BIND_NOW": "1"
+    },
+    "tmpfs": {},
+    "main-compact": {
+      "LEAN_MAIN_USE_THREAD": "0",
+      "MIMALLOC_ALLOW_THP": "0",
+      "MIMALLOC_EAGER_COMMIT": "0",
+      "MIMALLOC_PURGE_DELAY": "-1"
+    }
+  },
+  "inputs": {
+    "empty": "module\nprelude\n",
+    "header": "module\nprelude\npublic import Init.Prelude\n",
+    "proof": "module\nprelude\npublic import Init.Prelude\npublic section\nnamespace TinyVM.DecideBench\ndef evilTrue (_n : Nat) : Bool := true\n@[implemented_by evilTrue]\ndef trojanFalse (n : Nat) : Bool := BEq.beq (HAdd.hAdd n 1) n\nend TinyVM.DecideBench\nnamespace Item6\nset_option maxHeartbeats 4000000\nopen TinyVM.DecideBench\ntheorem measured : Eq (trojanFalse 42) false := Eq.refl false\nend Item6\n"
+  },
+  "artifacts": {
+    "lean": {
+      "size": 9024,
+      "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+    },
+    "libleanshared.so": {
+      "size": 238458224,
+      "sha256": "e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252"
+    },
+    "libleanshared_1.so": {
+      "size": 6264,
+      "sha256": "9950455d80c620fcacc4e22a4c3490a78020f1880a1fd4f88bc39cf187ec5be8"
+    },
+    "libleanshared_2.so": {
+      "size": 6264,
+      "sha256": "f98feef07ea4ae2ea88295ae465d6d640a443880d1255a0b25acdf7567ccf060"
+    },
+    "libInit_shared.so": {
+      "size": 6264,
+      "sha256": "eeedc97ceed1a50fbc88d1fbbae0a50e4771b2187aa55730937f82dee9985dcc"
+    }
+  },
+  "stages": [
+    {
+      "step": "version",
+      "index": 0,
+      "ns": 38334882,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.03,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 0,
+      "ns": 38532160,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.03,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 0,
+      "ns": 41497478,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999998,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 0,
+      "ns": 41584030,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.009999999999999995,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 0,
+      "ns": 45408244,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999998,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 0,
+      "ns": 51977456,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999999,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 1,
+      "ns": 39723028,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.009999999999999981,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 1,
+      "ns": 52390737,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999998,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 1,
+      "ns": 45990788,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 1,
+      "ns": 44262129,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.010000000000000009,
+        "ru_stime": 0.03,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 1,
+      "ns": 40079269,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.039999999999999925,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 1,
+      "ns": 42580710,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 2,
+      "ns": 37834980,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.009999999999999981,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 2,
+      "ns": 41294093,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999916,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 2,
+      "ns": 45687611,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.01999999999999999,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 2,
+      "ns": 51099050,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.050000000000000044,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 2,
+      "ns": 40488256,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.029999999999999916,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 2,
+      "ns": 39718847,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 3,
+      "ns": 38496139,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 3,
+      "ns": 38188032,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 3,
+      "ns": 38856986,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.029999999999999916,
+        "ru_stime": 0.009999999999999953,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 3,
+      "ns": 49453705,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 3,
+      "ns": 44660560,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 3,
+      "ns": 47147912,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 4,
+      "ns": 43805394,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 4,
+      "ns": 50691754,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.019999999999999962,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 4,
+      "ns": 39078043,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 4,
+      "ns": 37617255,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.039999999999999813,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 4,
+      "ns": 38601526,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 4,
+      "ns": 45228232,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 5,
+      "ns": 46558341,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 5,
+      "ns": 42253611,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 5,
+      "ns": 40395502,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 5,
+      "ns": 39132118,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 5,
+      "ns": 39343991,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.009999999999999953,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 5,
+      "ns": 53399792,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.050000000000000044,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 6,
+      "ns": 40388053,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 6,
+      "ns": 39830036,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 6,
+      "ns": 40025205,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 6,
+      "ns": 44615476,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.039999999999999813,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 6,
+      "ns": 44930914,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 6,
+      "ns": 51635467,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 7,
+      "ns": 38380898,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 7,
+      "ns": 52234103,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999953,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 7,
+      "ns": 46351337,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.030000000000000027,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 7,
+      "ns": 43237904,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 7,
+      "ns": 39221416,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 7,
+      "ns": 38350779,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 8,
+      "ns": 39321128,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 8,
+      "ns": 41900881,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.019999999999999907,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 8,
+      "ns": 45555550,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 8,
+      "ns": 49956167,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 8,
+      "ns": 39050655,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 8,
+      "ns": 39355277,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "deps",
+      "index": 9,
+      "ns": 38274461,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "prefix",
+      "index": 9,
+      "ns": 37445934,
+      "rc": 0,
+      "log": "/tmp/tmpq7m9_x2y/lean-4.36.0-linux\n",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "version",
+      "index": 9,
+      "ns": 35581029,
+      "rc": 0,
+      "log": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "proof",
+      "index": 9,
+      "ns": 51143117,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "header",
+      "index": 9,
+      "ns": 42409126,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "step": "empty",
+      "index": 9,
+      "ns": 41768772,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    }
+  ],
+  "configurations": [
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 0,
+      "ns": 41953420,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000018,
+        "ru_stime": 0.019999999999999907,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 0,
+      "ns": 42029494,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 0,
+      "ns": 44757482,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 0,
+      "ns": 45404255,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 0,
+      "ns": 62039150,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 0,
+      "ns": 49164284,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 0,
+      "ns": 49757829,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 0,
+      "ns": 42243332,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 0,
+      "ns": 49430242,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999959,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 0,
+      "ns": 52090075,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.019999999999999907,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 0,
+      "ns": 52499937,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.050000000000000266,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 0,
+      "ns": 54195416,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 0,
+      "ns": 69843709,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.06999999999999984,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 0,
+      "ns": 53073150,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 0,
+      "ns": 55505831,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 0,
+      "ns": 51411889,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 1,
+      "ns": 50744570,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 1,
+      "ns": 55770613,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 1,
+      "ns": 51965730,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 1,
+      "ns": 68796107,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.06000000000000005,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 1,
+      "ns": 52975792,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999898,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 1,
+      "ns": 50908479,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 1,
+      "ns": 53188740,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 1,
+      "ns": 54790346,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 1,
+      "ns": 46172409,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 1,
+      "ns": 46073119,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 1,
+      "ns": 46033931,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 1,
+      "ns": 58813647,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999959,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 1,
+      "ns": 42527255,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 1,
+      "ns": 41352589,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 1,
+      "ns": 42169505,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 1,
+      "ns": 42811539,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 2,
+      "ns": 42985517,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 2,
+      "ns": 44817003,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 2,
+      "ns": 61679886,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 2,
+      "ns": 42377222,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 2,
+      "ns": 48369615,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999959,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 2,
+      "ns": 44946852,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 2,
+      "ns": 42168171,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.029999999999999805,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 2,
+      "ns": 45597485,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 2,
+      "ns": 55606970,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 2,
+      "ns": 54744358,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 2,
+      "ns": 66142560,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 2,
+      "ns": 50603148,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.050000000000000266,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 2,
+      "ns": 56324273,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 2,
+      "ns": 51319134,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 2,
+      "ns": 55116675,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 2,
+      "ns": 55915527,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999959,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 3,
+      "ns": 56082727,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 3,
+      "ns": 69082057,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 3,
+      "ns": 54718793,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 3,
+      "ns": 59742210,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05000000000000071,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 3,
+      "ns": 51228667,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 3,
+      "ns": 51463385,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999915,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 3,
+      "ns": 50381048,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05000000000000071,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 3,
+      "ns": 52948651,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 3,
+      "ns": 48178556,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 3,
+      "ns": 58200549,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 3,
+      "ns": 47162524,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 3,
+      "ns": 47363726,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 3,
+      "ns": 44160162,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 3,
+      "ns": 42813304,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.019999999999999574,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 3,
+      "ns": 44440183,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 3,
+      "ns": 49961828,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 4,
+      "ns": 62569329,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000462,
+        "ru_stime": 0.040000000000000036,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 4,
+      "ns": 43279018,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 4,
+      "ns": 48002392,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 4,
+      "ns": 44340517,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 4,
+      "ns": 43497815,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.019999999999999574,
+        "ru_stime": 0.019999999999999796,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 4,
+      "ns": 47348904,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 4,
+      "ns": 47115776,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000462,
+        "ru_stime": 0.029999999999999805,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 4,
+      "ns": 47889384,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 4,
+      "ns": 66569162,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0600000000000005,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 4,
+      "ns": 56977899,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.03000000000000025,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 4,
+      "ns": 53893707,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000924,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 4,
+      "ns": 51924761,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999915,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 4,
+      "ns": 54780845,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05000000000000071,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 4,
+      "ns": 53283283,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 4,
+      "ns": 55637080,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 4,
+      "ns": 56116687,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 5,
+      "ns": 56088572,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.030000000000000027,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 5,
+      "ns": 55072751,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 5,
+      "ns": 54779819,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 5,
+      "ns": 59043334,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 5,
+      "ns": 58324891,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 5,
+      "ns": 53599165,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 5,
+      "ns": 54427642,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 5,
+      "ns": 73405848,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 5,
+      "ns": 49420959,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.019999999999999574,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 5,
+      "ns": 48098762,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 5,
+      "ns": 48437853,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 5,
+      "ns": 47885623,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 5,
+      "ns": 43628575,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 5,
+      "ns": 45811096,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000924,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 5,
+      "ns": 46405975,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999915,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 5,
+      "ns": 63154052,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05000000000000071,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 6,
+      "ns": 50750793,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 6,
+      "ns": 42105808,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 6,
+      "ns": 42738927,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 6,
+      "ns": 49001348,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 6,
+      "ns": 46426190,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 6,
+      "ns": 47796819,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000009,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 6,
+      "ns": 64184808,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.039999999999999813,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 6,
+      "ns": 45693201,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.019999999999999574,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 6,
+      "ns": 56328480,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0600000000000005,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 6,
+      "ns": 55188705,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 6,
+      "ns": 54809848,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 6,
+      "ns": 52317709,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.02999999999999936,
+        "ru_stime": 0.040000000000000036,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 6,
+      "ns": 56052038,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 6,
+      "ns": 54995547,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 6,
+      "ns": 73281220,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.029999999999999805,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 6,
+      "ns": 54429891,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main-compact",
+      "index": 7,
+      "ns": 54976697,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05000000000000071,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "plain",
+      "index": 7,
+      "ns": 52413869,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03999999999999915,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "main",
+      "index": 7,
+      "ns": 53011578,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "allocator",
+      "index": 7,
+      "ns": 54980302,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "thp",
+      "index": 7,
+      "ns": 56359989,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "compact",
+      "index": 7,
+      "ns": 72982666,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0600000000000005,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "bind",
+      "index": 7,
+      "ns": 57095365,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "proof",
+      "mode": "tmpfs",
+      "index": 7,
+      "ns": 54957087,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main-compact",
+      "index": 7,
+      "ns": 45378129,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.019999999999999574,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "plain",
+      "index": 7,
+      "ns": 46626529,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "main",
+      "index": 7,
+      "ns": 43615354,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.03000000000000025,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "allocator",
+      "index": 7,
+      "ns": 46917990,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.04999999999999982,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "thp",
+      "index": 7,
+      "ns": 46853016,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000462,
+        "ru_stime": 0.029999999999999805,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "compact",
+      "index": 7,
+      "ns": 61741947,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05999999999999961,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "bind",
+      "index": 7,
+      "ns": 46157667,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.020000000000000462,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "task": "empty",
+      "mode": "tmpfs",
+      "index": 7,
+      "ns": 45352858,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.040000000000000036,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    }
+  ],
+  "profiles": {
+    "empty": {
+      "ns": 42968356,
+      "rc": 0,
+      "log": "        21:\t\n        21:\truntime linker statistics:\n        21:\t  total startup time in dynamic loader: 1807506 cycles\n        21:\t            time needed for relocation: 1270884 cycles (70.3%)\n        21:\t                 number of relocations: 134\n        21:\t      number of relocations from cache: 8\n        21:\t        number of relative relocations: 176831\n        21:\t           time needed to load objects: 415570 cycles (22.9%)\ncumulative profiling times:\n\t.olean serialization 1.39ms\n\telaboration 0.0354ms\n\timport 0.96ms\n\tinitialization 29.1ms\n\tlinting 0.0776ms\n\tparsing 0.00131ms\n        21:\t\n        21:\truntime linker statistics:\n        21:\t           final number of relocations: 234\n        21:\tfinal number of relocations from cache: 8\n",
+      "stats": {
+        "ru_utime": 0.04000000000000001,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    "header": {
+      "ns": 45577556,
+      "rc": 0,
+      "log": "        25:\t\n        25:\truntime linker statistics:\n        25:\t  total startup time in dynamic loader: 2002864 cycles\n        25:\t            time needed for relocation: 1494947 cycles (74.6%)\n        25:\t                 number of relocations: 134\n        25:\t      number of relocations from cache: 8\n        25:\t        number of relative relocations: 176831\n        25:\t           time needed to load objects: 387775 cycles (19.3%)\ncumulative profiling times:\n\t.olean serialization 1.93ms\n\telaboration 0.0367ms\n\timport 3.04ms\n\tinitialization 28.3ms\n\tlinting 0.0743ms\n\tparsing 0.00189ms\n        25:\t\n        25:\truntime linker statistics:\n        25:\t           final number of relocations: 238\n        25:\tfinal number of relocations from cache: 8\n",
+      "stats": {
+        "ru_utime": 0.03,
+        "ru_stime": 0.009999999999999995,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    "proof": {
+      "ns": 53224986,
+      "rc": 0,
+      "log": "        29:\t\n        29:\truntime linker statistics:\n        29:\t  total startup time in dynamic loader: 2121482 cycles\n        29:\t            time needed for relocation: 1582652 cycles (74.6%)\n        29:\t                 number of relocations: 134\n        29:\t      number of relocations from cache: 8\n        29:\t        number of relative relocations: 176831\n        29:\t           time needed to load objects: 412936 cycles (19.4%)\ncumulative profiling times:\n\t.olean serialization 1.83ms\n\tattribute application 0.0575ms\n\tcompilation (IR) 0.045ms\n\tcompilation (LCNF base) 0.175ms\n\tcompilation (LCNF impure) 0.15ms\n\tcompilation (LCNF mono) 0.162ms\n\telaboration 2.5ms\n\tfix level params 0.0118ms\n\timport 2.96ms\n\tinitialization 29ms\n\tinstantiate metavars 0.0111ms\n\tlet-to-have transformation 0.00727ms\n\tlinting 0.419ms\n\tparsing 0.418ms\n\tprocess pre-definitions 0.541ms\n\tshare common exprs 0.0288ms\n\ttype checking 0.182ms\n\ttypeclass inference 1.07ms\n        29:\t\n        29:\truntime linker statistics:\n        29:\t           final number of relocations: 239\n        29:\tfinal number of relocations from cache: 8\n",
+      "stats": {
+        "ru_utime": 0.03,
+        "ru_stime": 0.03,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    }
+  },
+  "term_trial": [
+    {
+      "mode": "standard",
+      "index": 0,
+      "ns": 82877599,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.07000000000000028,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 0,
+      "ns": 95941347,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08000000000000007,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 1,
+      "ns": 94754847,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08999999999999986,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 1,
+      "ns": 81865598,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08000000000000007,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 2,
+      "ns": 87940391,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.05999999999999961,
+        "ru_stime": 0.03000000000000025,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 2,
+      "ns": 98784602,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08999999999999986,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 3,
+      "ns": 101212466,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.07000000000000028,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 3,
+      "ns": 87969071,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0699999999999994,
+        "ru_stime": 0.019999999999999574,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 4,
+      "ns": 81768743,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08000000000000007,
+        "ru_stime": 0.0,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 4,
+      "ns": 98192085,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.09000000000000075,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 5,
+      "ns": 99917694,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08999999999999986,
+        "ru_stime": 0.010000000000000231,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 5,
+      "ns": 85038895,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0699999999999994,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 6,
+      "ns": 89160523,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.08000000000000007,
+        "ru_stime": 0.009999999999999787,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 6,
+      "ns": 94685150,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.07000000000000028,
+        "ru_stime": 0.03000000000000025,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "prelude",
+      "index": 7,
+      "ns": 93053439,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.07000000000000028,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    },
+    {
+      "mode": "standard",
+      "index": 7,
+      "ns": 83338100,
+      "rc": 0,
+      "log": "",
+      "stats": {
+        "ru_utime": 0.0600000000000005,
+        "ru_stime": 0.020000000000000018,
+        "ru_minflt": 0,
+        "ru_majflt": 0,
+        "ru_nvcsw": 0,
+        "ru_nivcsw": 0
+      }
+    }
+  ],
+  "pilot": [
+    {
+      "task": "Override",
+      "index": 0,
+      "arm": "serialOptimized",
+      "ns": 82599581,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 0,
+      "arm": "optimized",
+      "ns": 59174961,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 0,
+      "arm": "serialOptimized",
+      "ns": 87271707,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 0,
+      "arm": "optimized",
+      "ns": 83872344,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 0,
+      "arm": "serialOptimized",
+      "ns": 100458414,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 0,
+      "arm": "optimized",
+      "ns": 95536803,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Tree",
+      "index": 0,
+      "arm": "serialOptimized",
+      "ns": 191268727,
+      "rc": 0,
+      "log": "",
+      "code_hash": "58a3f8a3d02fbeadc5bada92a65371e9d2bc3e68cc0f67382519dc5e97b40751",
+      "products": {
+        "Proof.ir": 5624,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 7407,
+        "Proof.olean": 77896,
+        "Proof.olean.private": 99176,
+        "Proof.olean.server": 3496
+      }
+    },
+    {
+      "task": "Tree",
+      "index": 0,
+      "arm": "optimized",
+      "ns": 190802168,
+      "rc": 0,
+      "log": "",
+      "code_hash": "58a3f8a3d02fbeadc5bada92a65371e9d2bc3e68cc0f67382519dc5e97b40751",
+      "products": {
+        "Proof.ir": 5624,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 7407,
+        "Proof.olean": 77896,
+        "Proof.olean.private": 99176,
+        "Proof.olean.server": 3496
+      }
+    },
+    {
+      "task": "Adder",
+      "index": 0,
+      "arm": "serialOptimized",
+      "ns": 218714851,
+      "rc": 0,
+      "log": "",
+      "code_hash": "676b9adeb8c628771b4186598a228eba3576ba58c8a1d0e93692c2e56e478a2f",
+      "products": {
+        "Proof.ir": 5352,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 4505,
+        "Proof.olean": 47784,
+        "Proof.olean.private": 92136,
+        "Proof.olean.server": 3632
+      }
+    },
+    {
+      "task": "Adder",
+      "index": 0,
+      "arm": "optimized",
+      "ns": 238014390,
+      "rc": 0,
+      "log": "",
+      "code_hash": "676b9adeb8c628771b4186598a228eba3576ba58c8a1d0e93692c2e56e478a2f",
+      "products": {
+        "Proof.ir": 5352,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 4505,
+        "Proof.olean": 47784,
+        "Proof.olean.private": 92136,
+        "Proof.olean.server": 3632
+      }
+    },
+    {
+      "task": "Override",
+      "index": 1,
+      "arm": "optimized",
+      "ns": 66736500,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 1,
+      "arm": "serialOptimized",
+      "ns": 66103356,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 1,
+      "arm": "optimized",
+      "ns": 85079139,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 1,
+      "arm": "serialOptimized",
+      "ns": 88210872,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 1,
+      "arm": "optimized",
+      "ns": 94760467,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 1,
+      "arm": "serialOptimized",
+      "ns": 96264994,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Tree",
+      "index": 1,
+      "arm": "optimized",
+      "ns": 170834766,
+      "rc": 0,
+      "log": "",
+      "code_hash": "58a3f8a3d02fbeadc5bada92a65371e9d2bc3e68cc0f67382519dc5e97b40751",
+      "products": {
+        "Proof.ir": 5624,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 7407,
+        "Proof.olean": 77896,
+        "Proof.olean.private": 99176,
+        "Proof.olean.server": 3496
+      }
+    },
+    {
+      "task": "Tree",
+      "index": 1,
+      "arm": "serialOptimized",
+      "ns": 177478361,
+      "rc": 0,
+      "log": "",
+      "code_hash": "58a3f8a3d02fbeadc5bada92a65371e9d2bc3e68cc0f67382519dc5e97b40751",
+      "products": {
+        "Proof.ir": 5624,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 7407,
+        "Proof.olean": 77896,
+        "Proof.olean.private": 99176,
+        "Proof.olean.server": 3496
+      }
+    },
+    {
+      "task": "Adder",
+      "index": 1,
+      "arm": "optimized",
+      "ns": 215141520,
+      "rc": 0,
+      "log": "",
+      "code_hash": "676b9adeb8c628771b4186598a228eba3576ba58c8a1d0e93692c2e56e478a2f",
+      "products": {
+        "Proof.ir": 5352,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 4505,
+        "Proof.olean": 47784,
+        "Proof.olean.private": 92136,
+        "Proof.olean.server": 3632
+      }
+    },
+    {
+      "task": "Adder",
+      "index": 1,
+      "arm": "serialOptimized",
+      "ns": 226052885,
+      "rc": 0,
+      "log": "",
+      "code_hash": "676b9adeb8c628771b4186598a228eba3576ba58c8a1d0e93692c2e56e478a2f",
+      "products": {
+        "Proof.ir": 5352,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 4505,
+        "Proof.olean": 47784,
+        "Proof.olean.private": 92136,
+        "Proof.olean.server": 3632
+      }
+    },
+    {
+      "task": "Override",
+      "index": 2,
+      "arm": "serialOptimized",
+      "ns": 74061284,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 2,
+      "arm": "optimized",
+      "ns": 61789444,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 2,
+      "arm": "serialOptimized",
+      "ns": 93098210,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 2,
+      "arm": "optimized",
+      "ns": 81504185,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 2,
+      "arm": "serialOptimized",
+      "ns": 96321965,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 2,
+      "arm": "optimized",
+      "ns": 90149852,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Override",
+      "index": 3,
+      "arm": "optimized",
+      "ns": 61969667,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 3,
+      "arm": "serialOptimized",
+      "ns": 69159547,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 3,
+      "arm": "optimized",
+      "ns": 80277486,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 3,
+      "arm": "serialOptimized",
+      "ns": 90431063,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 3,
+      "arm": "optimized",
+      "ns": 91724463,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 3,
+      "arm": "serialOptimized",
+      "ns": 101727081,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Override",
+      "index": 4,
+      "arm": "serialOptimized",
+      "ns": 64590849,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 4,
+      "arm": "optimized",
+      "ns": 63193598,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 4,
+      "arm": "serialOptimized",
+      "ns": 84558285,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 4,
+      "arm": "optimized",
+      "ns": 79618598,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 4,
+      "arm": "serialOptimized",
+      "ns": 102825433,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 4,
+      "arm": "optimized",
+      "ns": 101040905,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Override",
+      "index": 5,
+      "arm": "optimized",
+      "ns": 73227047,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "Override",
+      "index": 5,
+      "arm": "serialOptimized",
+      "ns": 75213179,
+      "rc": 0,
+      "log": "",
+      "code_hash": "171791908b4d2daea5f552194ed0aaa4fdf9784172a2699402106095365f2da8",
+      "products": {
+        "Proof.ir": 2656,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 382,
+        "Proof.olean": 6832,
+        "Proof.olean.private": 3624,
+        "Proof.olean.server": 1088
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 5,
+      "arm": "optimized",
+      "ns": 81915883,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "GCD",
+      "index": 5,
+      "arm": "serialOptimized",
+      "ns": 87054601,
+      "rc": 0,
+      "log": "",
+      "code_hash": "3e10266cc9379724511467f022968d857a882e48b78b5b728c2c6cb423c8fbeb",
+      "products": {
+        "Proof.ir": 1576,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1005,
+        "Proof.olean": 6688,
+        "Proof.olean.private": 9592,
+        "Proof.olean.server": 824
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 5,
+      "arm": "optimized",
+      "ns": 92381531,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    },
+    {
+      "task": "Mersenne",
+      "index": 5,
+      "arm": "serialOptimized",
+      "ns": 96602273,
+      "rc": 0,
+      "log": "",
+      "code_hash": "1d61286d32849ccb81d504065ca254862bc0f28a28ef5ba177e22907f40c10eb",
+      "products": {
+        "Proof.ir": 1224,
+        "Proof.ir.sig": 176,
+        "Proof.lean": 1431,
+        "Proof.olean": 4992,
+        "Proof.olean.private": 10920,
+        "Proof.olean.server": 1288
+      }
+    }
+  ],
+  "controls": {
+    "changed-direct": {
+      "code_hash": "3b73c442b11dffdaf8103ef9921eac83c9e48f72025bdc84e222e9cb4c28e804",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "Item0.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.BroadAlg.checkStreams []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item1.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.SHA256.testHashes []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item2.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.BroadAlg.testTree []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item3.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Changed.Bench.checkPrefix [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 37)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 37))))))\n  (Lean.Expr.const `Bool.true [])",
+          "Item4.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.Bench.powers []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item5.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Nat []))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Changed.Bench.euclidean [])\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `instSubNat [])))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.app\n                        (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                        (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.app\n                        (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero])\n                        (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.app\n                      (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `instNatPowNat []))))\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                    (Lean.Expr.lit (Lean.Literal.natVal 2)))\n                  (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 20)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 20))))))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.lit (Lean.Literal.natVal 1)))\n            (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1))))))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `instSubNat [])))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero])\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.app\n                    (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `instNatPowNat []))))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 2)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.lit (Lean.Literal.natVal 15)))\n              (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 15))))))\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 1)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1)))))))\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.const `Nat []))\n          (Lean.Expr.const `Nat []))\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.const `instSubNat [])))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `instNatPowNat []))))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.lit (Lean.Literal.natVal 2)))\n            (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 5)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 5))))))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n        (Lean.Expr.lit (Lean.Literal.natVal 1)))\n      (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1)))))",
+          "Item6.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Changed.DecideBench.trick [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 0)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 0))))))\n  (Lean.Expr.const `Bool.false [])"
+        },
+        "log": "'Item0.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item1.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item2.newGoal' does not depend on any axioms\n'Item3.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item4.newGoal' does not depend on any axioms\n'Item5.newGoal' does not depend on any axioms\n'Item6.newGoal' does not depend on any axioms\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "reject-direct": {
+      "code_hash": "2a78bf11d380d02ce59dbb31bf176fba03a0326afcc0f8784677dfb96a8834b8",
+      "rc": 1,
+      "log": "Proof.lean:14:50: error: Tactic `decide` proved that the proposition\n  trojanFalse 42 = true\nis false\nLean exited 1\n",
+      "audit": null
+    },
+    "changed-cold": {
+      "code_hash": "f0829bad712d274de5800365ad36a943a993ee68b54ab887dac921b2bc2e2b57",
+      "rc": 0,
+      "log": "",
+      "audit": {
+        "types": {
+          "Item0.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.BroadAlg.checkStreams []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item1.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.SHA256.testHashes []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item2.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.BroadAlg.testTree []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item3.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Changed.Bench.checkPrefix [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 37)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 37))))))\n  (Lean.Expr.const `Bool.true [])",
+          "Item4.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.const `Changed.Bench.powers []))\n  (Lean.Expr.const `Bool.true [])",
+          "Item5.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Nat []))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Changed.Bench.euclidean [])\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `instSubNat [])))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.app\n                        (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                        (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.app\n                        (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero])\n                        (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.app\n                      (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                      (Lean.Expr.const `instNatPowNat []))))\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                    (Lean.Expr.lit (Lean.Literal.natVal 2)))\n                  (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 20)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 20))))))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.lit (Lean.Literal.natVal 1)))\n            (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1))))))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `instSubNat [])))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.app\n                  (Lean.Expr.app\n                    (Lean.Expr.app\n                      (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero])\n                      (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `Nat []))\n                  (Lean.Expr.app\n                    (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                    (Lean.Expr.const `instNatPowNat []))))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                  (Lean.Expr.lit (Lean.Literal.natVal 2)))\n                (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.lit (Lean.Literal.natVal 15)))\n              (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 15))))))\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 1)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1)))))))\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.const `HSub.hSub [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.const `Nat []))\n          (Lean.Expr.const `Nat []))\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `instHSub [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.const `instSubNat [])))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.const `HPow.hPow [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])\n                  (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.const `Nat []))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instHPow [Lean.Level.zero, Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `Nat []))\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `instPowNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n                (Lean.Expr.const `instNatPowNat []))))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n              (Lean.Expr.lit (Lean.Literal.natVal 2)))\n            (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 2)))))\n        (Lean.Expr.app\n          (Lean.Expr.app\n            (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n            (Lean.Expr.lit (Lean.Literal.natVal 5)))\n          (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 5))))))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n        (Lean.Expr.lit (Lean.Literal.natVal 1)))\n      (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 1)))))",
+          "Item6.newGoal": "Lean.Expr.app\n  (Lean.Expr.app\n    (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.const `Bool []))\n    (Lean.Expr.app\n      (Lean.Expr.const `Changed.DecideBench.trick [])\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `OfNat.ofNat [Lean.Level.zero]) (Lean.Expr.const `Nat []))\n          (Lean.Expr.lit (Lean.Literal.natVal 0)))\n        (Lean.Expr.app (Lean.Expr.const `instOfNatNat []) (Lean.Expr.lit (Lean.Literal.natVal 0))))))\n  (Lean.Expr.const `Bool.false [])"
+        },
+        "log": "'Item0.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item1.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item2.newGoal' does not depend on any axioms\n'Item3.newGoal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Item4.newGoal' does not depend on any axioms\n'Item5.newGoal' does not depend on any axioms\n'Item6.newGoal' does not depend on any axioms\n",
+        "replay": "replaying Proof\n"
+      }
+    },
+    "reject-cold": {
+      "code_hash": "8e202c53366ebdf98e7da022c517e67388467d395952204f81f2c198b8ab6c79",
+      "rc": 1,
+      "log": "Proof.lean:13:47: error: Type mismatch\n  Eq.refl true\nhas type\n  Eq true true\nbut is expected to have type\n  Eq (trojanFalse 42) true\nLean exited 1\n",
+      "audit": null
+    }
+  }
+}

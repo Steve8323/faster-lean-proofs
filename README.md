@@ -1,95 +1,92 @@
 # Faster Proofs in Lean 4
 
-**5.23× faster on the first clean combined build with stock Lean 4.36.0.** The same seven statements took **16.643 s directly and 3.183 s with rewrites**, with zero additional axioms. The ratio of median times across ten builds per method was **5.61×**.
+**4.56× faster on the first clean combined build with stock Lean 4.36.0.** Rewriting the proofs cut elapsed time from **11.841 s to 2.596 s**, including setup, with zero additional axioms. The ratio of median times over ten builds per method was **4.51×**.
 
-**Two of seven** exceeded 3× on the first standalone build. CRC-32 reached **9.20×** and SHA-256 reached **3.49×**. All seven first builds improved. The rewrites won 69 of 70 standalone comparisons. Only Override had a slower run.
+**One of seven** cleared 3× on its first standalone build. CRC-32 reached **8.46×** and SHA-256 reached **2.69×**. All seven improved on first use. Across ten pairs per task the rewrites won 69 of 70 standalone comparisons. Override took 0.438 ms longer in pair 9.
 
-[Article](https://stevehou.com/work/faster-lean-proofs#results) · [Timings](rapid.csv) · [Compiler](Checked/Rapid/prepare.pl) · [Original statements](Checked/DirectSeven.lean) · [Generated proof](generated/rapid-optimized.lean) · [Raw records](Checked/results/rapid/confirm.json)
+[Article](https://stevehou.com/work/faster-lean-proofs#results) · [Timings](dawn.csv) · [Source generator](Checked/Dawn/emit.pl) · [Original statements](Checked/DirectSeven.lean) · [Generated proof](generated/rapid-optimized.lean) · [Raw records](Checked/results/dawn/study.json)
 
 ## First clean builds on stock Lean
 
-Times are in milliseconds. Direct uses `by decide +kernel`. The clock includes the source pass, setup, Lean startup, imports, elaboration, kernel checking of every helper and goal, writing the compiled module and process exit. Each ratio divides unrounded direct time by rewritten time. The last two columns count paired results out of ten. Combined shares startup and imports once.
+Direct Lean checks `by decide +kernel`. Both methods use the same single-launch startup. The timer starts before the shell command and ends after it exits. It covers locating the installed compiler, creating a project directory, reading the inputs, writing the source and setup, Lean startup, imports, elaboration, kernel checking all helper proofs and goals, and writing the compiled files. Combined is one separate build of all seven proofs.
+
+Times are milliseconds. Speedup divides unrounded direct time by rewritten time. The last columns count pairs out of ten.
 
 | Task | Direct first | Rewritten first | First speedup | Direct median | Rewritten median | Median ratio | Faster | Above 3× |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| CRC-32 | 8,080.44 | 878.61 | 9.20× | 9,263.71 | 885.73 | 10.46× | 10/10 | 10/10 |
-| SHA-256 | 7,032.60 | 2,012.39 | 3.49× | 6,372.20 | 2,057.10 | 3.10× | 10/10 | 5/10 |
-| Binary tree | 891.46 | 329.55 | 2.71× | 1,057.56 | 356.73 | 2.96× | 10/10 | 2/10 |
-| 64-bit adder | 1,285.94 | 574.08 | 2.24× | 1,282.67 | 448.37 | 2.86× | 10/10 | 3/10 |
-| Mersenne | 193.74 | 165.19 | 1.17× | 212.24 | 174.59 | 1.22× | 10/10 | 0/10 |
-| GCD | 170.79 | 132.43 | 1.29× | 173.37 | 146.15 | 1.19× | 10/10 | 0/10 |
-| Override | 115.23 | 100.59 | 1.15× | 120.34 | 107.67 | 1.12× | 9/10 | 0/10 |
-| Combined | 16,642.93 | 3,183.01 | 5.23× | 18,168.43 | 3,237.37 | 5.61× | 10/10 | 10/10 |
+| CRC-32 | 5,829.96 | 689.36 | 8.46× | 5,414.27 | 628.20 | 8.62× | 10/10 | 10/10 |
+| SHA-256 | 3,455.95 | 1,282.36 | 2.69× | 3,532.56 | 1,356.00 | 2.61× | 10/10 | 0/10 |
+| Binary tree | 738.09 | 319.43 | 2.31× | 584.89 | 297.69 | 1.96× | 10/10 | 0/10 |
+| 64-bit adder | 932.78 | 376.99 | 2.47× | 755.76 | 350.80 | 2.15× | 10/10 | 0/10 |
+| Mersenne | 194.69 | 164.75 | 1.18× | 182.21 | 152.19 | 1.20× | 10/10 | 0/10 |
+| GCD | 169.43 | 140.37 | 1.21× | 165.96 | 136.56 | 1.22× | 10/10 | 0/10 |
+| Override | 110.11 | 105.35 | 1.05× | 119.45 | 106.85 | 1.12× | 9/10 | 0/10 |
+| Combined | 11,841.43 | 2,595.69 | 4.56× | 10,430.19 | 2,311.81 | 4.51× | 10/10 | 10/10 |
 
-## Where the time goes
+## What changed at startup
 
-To exceed 3× on Override, the entire build must finish in under 38.4 ms. On this machine the fastest of ten empty modules took **72.4 ms** and the median was **73.9 ms**. Even the fastest missed the budgets for all three short tasks. For Mersenne, GCD and Override, compiling the optimized imports and definitions without any goals or proof helpers already exceeded the time available. These diagnostics describe this run. They do not establish a universal lower bound.
+On this worker, the old shell command ran `lean --print-prefix` to locate the installation, then started Lean again to check the project. The new [build command](Checked/Dawn/build.sh) finds the distribution from the executable path. [The wrapper](Checked/Dawn/pipeline.pl) starts Lean once, generates the source while Lean initializes and sends those same bytes through standard input. It writes the source and setup files, waits for Lean and checks that the module and IR files exist. On Override, median time with the same rewritten proof fell from 179.4 to 106.8 ms.
 
-The budget is one third of each first direct time. Definitions are median wall times for separate runs with source and paths prepared. The two version columns show **full median build times on this same worker**. The ratio divides the previous median by the new median. A ratio below 1 means the new version took longer. All times are milliseconds.
+With identical rewritten proofs, the new command finished sooner on the first build of every task. The first combined build fell from 2.800 s to 2.596 s. With direct proofs, the first SHA-256, adder and combined builds took longer. The combined direct time rose from 10.604 s to 11.841 s on first use and from 10.271 s to 10.430 s by median.
 
-| Task | 3× budget | Definitions | v0.6.1 | v0.7.0 | Median ratio | Faster than v0.6.1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| CRC-32 | 2,693.48 | 243.96 | 885.23 | 885.73 | 0.999× | 5/10 |
-| SHA-256 | 2,344.20 | 385.30 | 2,221.09 | 2,057.10 | 1.080× | 7/10 |
-| Binary tree | 297.15 | 193.41 | 377.77 | 356.73 | 1.059× | 8/10 |
-| 64-bit adder | 428.65 | 185.63 | 467.30 | 448.37 | 1.042× | 8/10 |
-| Mersenne | 64.58 | 112.24 | 175.42 | 174.59 | 1.005× | 5/10 |
-| GCD | 56.93 | 108.61 | 150.56 | 146.15 | 1.030× | 10/10 |
-| Override | 38.41 | 83.16 | 109.86 | 107.67 | 1.020× | 5/10 |
-| Combined | 5,547.64 | 645.15 | 4,014.26 | 3,237.37 | 1.240× | 8/10 |
+The new command leaves Lean’s internal initialization unchanged. This table compares both build commands on the same machine. Old columns include the earlier prefix query. The new command also changes input and setup handling and overlaps generation with startup. Times are medians in milliseconds. The last three columns compare the **same rewritten proofs** before and after the change. Negative savings mean a longer build.
 
-On this worker the first adder build took 574.1 ms with the new rules, up from 431.7 ms with the previous rules. The combined median went from 4.014 s to 3.237 s. The CRC-32 medians were within 1 ms of each other.
+| Task | Direct old | Direct new | Rewritten old | Rewritten new | Saved (ms) | Old / new | Faster |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CRC-32 | 5,559.38 | 5,414.27 | 696.05 | 628.20 | 67.84 | 1.11× | 10/10 |
+| SHA-256 | 3,587.56 | 3,532.56 | 1,443.52 | 1,356.00 | 87.52 | 1.06× | 8/10 |
+| Binary tree | 653.11 | 584.89 | 349.10 | 297.69 | 51.41 | 1.17× | 10/10 |
+| 64-bit adder | 849.81 | 755.76 | 415.19 | 350.80 | 64.39 | 1.18× | 10/10 |
+| Mersenne | 243.83 | 182.21 | 216.53 | 152.19 | 64.34 | 1.42× | 10/10 |
+| GCD | 217.97 | 165.96 | 192.93 | 136.56 | 56.37 | 1.41× | 10/10 |
+| Override | 189.52 | 119.45 | 179.41 | 106.85 | 72.56 | 1.68× | 10/10 |
+| Combined | 10,271.42 | 10,430.19 | 2,367.35 | 2,311.81 | 55.54 | 1.02× | 7/10 |
 
-## What changed
+The fastest of 20 empty-module builds on this machine took **56.2 ms**. To beat 3×, Override needed to finish in under 36.7 ms. The fastest empty build missed that mark by 19.5 ms and came within 0.28 ms of the GCD budget. The median was 61.3 ms reading a file and 60.1 ms reading standard input. These separate diagnostics use prewritten inputs and include writing the output module. They describe this worker and do not establish a universal limit.
 
-- The [tree proof](Checked/Rapid/Tree.txt) passes ordering bounds through the branches of the tree. It proves the general result for every insertion count before applying it to 300 insertions.
-- The [adder proof](Checked/Rapid/Prefix.pl) derives the number of doubling steps from the word width. It shares a carry identity between the initial step and the final sum and proves the test loop succeeds for every iteration count.
-- The [recursion pass](Checked/Rapid/Fix.pl) translates two-argument natural-number recursions with a modular decrease to Lean's own `WellFounded.Nat.fix`. It retains the decrease proof. The earlier [natural-number pass](Checked/Scalar/Nat.pl) still handles predecessor recursion.
-- The [source pass](Checked/Rapid/prepare.pl) loads rules only for relevant syntax, narrows imports and reduces repeated simplification in word and byte loops. It never times alternative proofs or selects a method by past performance.
+For Override the first-build gap was 4.76 ms. If a future startup change saved the same amount on both sides and left that gap unchanged, it would have to remove more than 102.97 ms from each build to reach a speedup above 3×.
 
-The prototype handles trusted, self-contained inputs with a limited set of declaration shapes and closed goals. It can fail on unsupported syntax. The timing results cover these inputs only. They exclude proof search by humans or AI.
+In a [separate pilot](Checked/results/dawn/pilot.json), the median time to print Lean's version was 39.1 ms and the median empty build took 42.7 ms. Lean's own profiler attributed 29.1 ms to initialization in one empty build. Main-thread execution, allocator settings, eager symbol binding and RAM-backed project storage failed to beat the default empty-build median in that pilot. A smaller [prelude-only proof](Checked/Dawn/term.lean) for Mersenne took 97.1 ms versus 84.2 ms for the existing proof, so the release keeps the existing source. An earlier `-j0` test failed with an internal task manager error. The 320 builds in the main study use `-j1`. The pilot’s separate proof timings start after locating Lean and creating the directory. In those shorter tests the adder took 226.6 ms with overlapping startup versus 222.4 ms without it.
 
-## Trust and controls
-
-Stock `leanchecker` replayed the first module of each task for each of the three methods. The compiled theorem types and axiom lists matched. CRC-32, SHA-256 and the adder retain exactly `propext`, `Classical.choice` and `Quot.sound`. The other four use no axioms. The rewritten proofs also checked against the full original definitions in a separate build.
-
-The [control cases](Checked/Rapid/bench.py) include changed inputs, renamed functions and a false conclusion for a function whose executable implementation disagrees with its definition. Lean rejected the false conclusion under both proof methods. [Two additional checks](Checked/Rapid/open_checks.py) proved the new recursion translation equal to the original for all inputs, including a changed state update. Lean rejected both versions with swapped initial arguments. The [extra checks](Checked/Rapid/crosscheck.py) cover 8-, 13- and 32-bit adders and a different tree generator. Both methods rejected an incorrect carry shift. A separate kernel proof shows that the broken adder gives 4 for 1 + 1 and fails the loop test. The tests establish these cases. A general correctness proof for the source pass remains open.
+[v0.7.0](https://github.com/Steve8323/faster-lean-proofs/tree/v0.7.0) measured 5.23× on another machine with the timer starting after toolchain lookup and directory creation. The new timing includes both steps. The generated Lean source matches v0.7.0 byte for byte for all tasks and methods. The [optional custom launcher](https://github.com/Steve8323/faster-lean-proofs/tree/v0.6.1#optional-custom-launcher) remains a historical comparison. The current study only uses the unmodified stock executable.
 
 ## Build with stock Lean
 
-Use stock Lean 4.36.0 with `leanchecker`, Perl and Python 3.10 or newer. From the repository root, use fresh output directories.
+Install stock Lean 4.36.0 with `leanchecker`, Perl and Python 3.10 or newer. Use the official distribution's `bin` directory on PATH or an elan installation with the pinned toolchain. Start at the repository root with fresh output directories.
 
 ```sh
 cd Checked
 export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
-export PATH="$(lean --print-prefix)/bin:$PATH"
-sh Rapid/build.sh direct-build direct
-sh Rapid/build.sh optimized-build optimized
+sh Dawn/build.sh direct-build direct
+sh Dawn/build.sh optimized-build optimized
 python3 -B Margin/audit.py direct-build optimized-build
 cmp direct-build/audit.json optimized-build/audit.json
 ```
 
-For an offline check from the repository root, run `python3 -B verify.py`. It verifies the file manifest, regenerates the sources and setup information and checks saved audits and timings. Run `python3 -B Checked/Rapid/test_records.py` for 24 negative tests on copies of the records. Neither command invokes Lean.
+To time the previous startup method for comparison, use `serialDirect` or `serialOptimized` in place of the last argument, each with a new output directory. To build another input, append the absolute path of the goals file followed by one or more absolute paths to definition files.
+
+With the standard elan shim, the command uses `elan which lean`. For other layouts it can fall back to `lean --print-prefix`. The measured worker used the distribution on PATH.
+
+To check records without running Lean, run `python3 -B verify.py` from the repository root. It checks file hashes, regenerates sources and verifies saved audits, timing records and CSV files. Run `python3 -B Checked/Dawn/test_records.py` for 28 negative tests on copies of the records. On Unix, `python3 -B Checked/Dawn/test_discovery.py` uses a deliberately failing shell stub to test toolchain lookup, input delivery and error handling without Lean.
+
+## Trust and scope
+
+The generator selects proof rules by program structure. There is no performance gate, precomputed proof environment or running Lean service. The [previous release](https://github.com/Steve8323/faster-lean-proofs/tree/v0.7.0#what-changed) describes the rules, including the general tree invariant, prefix adder and decreasing recursion. The prototype expects trusted, self-contained inputs and covers a limited set of declaration shapes and closed goals. Results cover building these proofs and exclude human or AI search time.
+
+Stock `leanchecker` replayed the first module for all eight workloads and all four methods. The compiled theorem types and axiom lists matched each other and the earlier records. CRC-32, SHA-256 and the adder use `propext`, `Classical.choice` and `Quot.sound`. The other four use no axioms. Changed inputs and renamed functions compiled under both single-launch methods. Both rejected a false claim involving an executable override. The earlier original-definition and [counterexample checks](Checked/Rapid/crosscheck.py) remain in the archive.
 
 ## Reproduce the benchmark
 
-From `Checked` with the PATH above, use the official Linux x86-64 Lean 4.36.0 distribution including library sources. The release used Python 3.13.18 and Perl v5.38.2.
+From `Checked`, use the official Linux x86-64 distribution including library sources. The recorded run used Python 3.12.10 and Perl v5.36.0.
 
 ```sh
-python3 -B Rapid/bench.py new-rapid.json --pairs 10
-python3 -B Rapid/verify_rapid.py new-rapid.json
-python3 -B Rapid/crosscheck.py new-cases.json --run
+python3 -B Dawn/study.py new-dawn.json --pairs 10
+python3 -B Dawn/verify_study.py new-dawn.json
+python3 -B Dawn/pilot.py new-pilot.json
+python3 -B Dawn/verify_pilot.py new-pilot.json
 ```
 
-The [benchmark](Checked/Rapid/bench.py) ran serially on a Google Colab Linux CPU (Intel Xeon at 2.20 GHz) with one Lean thread and one import worker. Each of eight workloads ran ten times per method. The direct and rewritten builds ran next to each other, each first five times. The previous rewrites ran before or after that pair five times each. Task order rotated. The direct and previous Lean sources match v0.6.1 byte for byte. Their setup data also match after normalizing the toolchain path.
-
-The first observation counts. Each build used a fresh process and an empty project directory. The operating system could cache files. Toolchain installation and discovery, staging common inputs, creating directories and independent audits were outside the timer. The [CSV](rapid.csv) includes all 240 builds and the 90 separate diagnostics. An [exploratory startup test](Checked/results/rapid/probe.json) on another CPU used [prewritten files](Checked/Rapid/probe.py) and is excluded from those results.
-
-## Optional custom launcher
-
-The [earlier release](https://github.com/Steve8323/faster-lean-proofs/tree/v0.6.1) measured 4.42× on stock Lean and 4.28× with the optional custom launcher installed. Charging its 4.129 s build cost reduced the latter to 1.43× against direct stock Lean. That study used a different machine. Use the comparison above to assess the new proof rules on the same machine.
-
-[Earlier measurements and launcher instructions](https://github.com/Steve8323/faster-lean-proofs/tree/v0.6.1#optional-custom-launcher) · [Four-way measurements](scalar.csv) · [Short-task repeatability](repeatability.csv)
+One Linux worker with two CPUs and 6 GiB of memory ran 320 clean project builds serially. Source generation and Lean initialization can overlap within one build. Each Lean process used one Lean thread and one import worker. For every task, each startup method ran first five times and each proof method ran first five times within each startup method. The first observation counts. The OS file cache could be shared. Toolchain installation, benchmark harness checks, staging shared inputs, audits and controls were outside the clock. The [CSV](dawn.csv) includes the 320 builds and 20 empty-module diagnostics. Use wall time for speedups. The CPU counters are coarse.
 
 ## License
 
