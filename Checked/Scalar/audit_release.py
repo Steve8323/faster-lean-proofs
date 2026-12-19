@@ -182,22 +182,31 @@ def verify(d):
     print('Verified generated source, setup files, build order, module outputs and recorded stock replays.')
     print('Original types and axioms, changed inputs, datatype, arithmetic and rejection controls passed.')
     print(d['lean'].strip(),d['cpu'])
-    print('Launcher compile and link %.3f ms'%(d['launcher']['ns']/1e6))
-    print('Task       First direct/opt ms   First    Median   Over 3x   Stock first  With tool*  Defs ms')
+    print('Stock Lean, first clean combined build: %.2fx' % stats(d,'Combined')['stock'])
+    print('Task        Direct ms  Optimized ms   First    Median    Faster    Over 3x')
+    for k in m.tasks:
+        r=stats(d,k)
+        a,c=r['stockDirect'],r['stockOptimized']
+        ratios=[x/y for x,y in zip(a,c,strict=True)]
+        print(f"{k:10} {a[0]:10.3f} {c[0]:12.3f}  {r['stock']:6.3f}x   "
+              f"{median(a)/median(c):6.3f}x   {sum(x>1 for x in ratios):2}/{n}     "
+              f"{sum(x>3 for x in ratios):2}/{n}")
+    print('Optional custom launcher, compile and link %.3f ms'%(d['launcher']['ns']/1e6))
+    print('Task       First direct/opt ms   First    Median   Over 3x   With tool*  Defs ms')
     for k in m.tasks:
         r=stats(d,k)
         print(f"{k:10} {r['direct'][0]:9.3f} {r['optimized'][0]:9.3f}  {r['first']:6.3f}x   "
-              f"{r['central']:6.3f}x   {r['above']:2}/{n}     {r['stock']:6.3f}x      "
+              f"{r['central']:6.3f}x   {r['above']:2}/{n}     "
               f"{r['with_tool']:6.3f}x    {r['definitions']:7.3f}")
     print('* Stock direct / (custom launcher compilation and link + first optimized project build)')
     print('Pair counts and worst direct / optimized, first included. No observations trimmed.')
     for k in m.tasks:
         r=stats(d,k)
         fields=[]
-        for a,c in [('direct','optimized'),('stockDirect','stockOptimized')]:
+        for a,c in [('stockDirect','stockOptimized'),('direct','optimized')]:
             ratios=[x/y for x,y in zip(r[a],r[c],strict=True)]
             fields.append(f"{sum(x>1 for x in ratios)}/{n} faster, min {min(ratios):.4f}x, median times {median(r[a])/median(r[c]):.4f}x")
-        print(k,'custom',fields[0],'stock',fields[1])
+        print(k,'stock',fields[0],'custom',fields[1])
     print('Stock optimized / custom optimized, using medians with identical source')
     for k in m.tasks:
         print(f"{k:10} {stats(d,k)['stock_vs_tool']:.4f}x")

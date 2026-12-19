@@ -1,17 +1,22 @@
 #!/bin/sh
-# Use an installed toolchain. Both build modes pay for all file processing.
+# Use stock Lean unless the caller supplies a launcher for comparison.
 set -eu
-if [ "$#" -ne 3 ]; then
-  echo "usage: $0 NEW_DIRECTORY direct|cold LAUNCHER_DIRECTORY" >&2
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "usage: $0 NEW_DIRECTORY direct|cold [LAUNCHER_DIRECTORY]" >&2
   exit 2
 fi
 case "$2" in direct|cold) ;; *) exit 2 ;; esac
 here=$(CDPATH='' cd "$(dirname "$0")" && pwd)
 base=$(dirname "$here")
 src=$(dirname "$base")/TinyVM/source/TinyVM
-export ELAN_TOOLCHAIN="$(cat "$base/lean-toolchain")"
-export LEAN_SYSROOT=$(lean --print-prefix)
-root=$(CDPATH="" cd "$3" && pwd)
+ELAN_TOOLCHAIN=$(cat "$base/lean-toolchain")
+export ELAN_TOOLCHAIN
+LEAN_SYSROOT=$(lean --print-prefix)
+export LEAN_SYSROOT
+root=$LEAN_SYSROOT
+if [ "$#" -eq 3 ]; then
+  root=$(CDPATH="" cd "$3" && pwd)
+fi
 test -x "$root/bin/lean"
 mkdir -- "$1"
 cd -- "$1"

@@ -122,7 +122,7 @@ def main():
         else:
             assert crash["Grind"][task][0] == 1 and "Tactic.rwa" in crash["Grind"][task][2]
     print("Historical crash comparison matches the recorded failure sequence.")
-    print("Current release (v0.6.0)", flush=True)
+    print("Stock Lean by default (v0.6.1, measurements from v0.6.0)", flush=True)
     subprocess.run([sys.executable, "-B", "Scalar/test_rules.py"], cwd=CHECKED, check=True)
     subprocess.run([sys.executable, "-B", "Scalar/audit_release.py", "results/scalar/trial.json",
                     "../scalar.csv"], cwd=CHECKED, check=True)
@@ -132,7 +132,7 @@ def main():
         assert (ROOT / "generated" / f"scalar-{arm}.lean").read_text() == scalar["code"]["Combined"][arm]
     for task in scalar["code"]:
         assert trial["code"][task]["direct"] == scalar["code"][task]["direct"]
-    print("Every direct source agrees with the previous release.")
+    print("Every direct source agrees with v0.5.0.")
     subprocess.run([sys.executable, "-B", "Scalar/variation.py", "results/scalar/variation.json",
                     "results/scalar/trial.json"], cwd=CHECKED, check=True)
     variation = json.loads((CHECKED / "results/scalar/variation.json").read_text())
